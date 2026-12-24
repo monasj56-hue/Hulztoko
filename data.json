@@ -68,5 +68,10 @@
     }
   ],
   "testimonials": [],
-  "music": []
+  "music": [
+    {
+      "name": "SOUND 1",
+      "url": "assets/1798146052902.mp3"
+    }
+  ]
 }
