@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HULZ STORE — Official Storefront</title>
+  <style>
+    :root {
+      --surface: rgba(8, 22, 54, 0.78);
+      --surface-soft: rgba(12, 31, 74, 0.62);
+      --border: rgba(147, 197, 253, 0.22);
+      --border-strong: rgba(125, 211, 252, 0.45);
+      --accent: #7dd3fc;
+      --accent-btn: #bfdbfe;
+      --accent-btn-text: #051129;
+      --text-main: #f8fafc;
+      --text-muted: #93c5fd;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 84px;
+      overflow-x: hidden;
+      background-color: #0b2458;
+      position: relative;
+    }
+
+    #bgVideo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      display: none;
+      filter: brightness(0.42) saturate(1.1);
+    }
+
+    .bg-grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 34%, rgba(37, 99, 235, 0.28) 0%, rgba(9, 27, 68, 0.68) 55%, rgba(3, 10, 26, 0.92) 100%),
+        repeating-linear-gradient(to right, rgba(147, 197, 253, 0.16) 0 1px, transparent 1px 128px),
+        repeating-linear-gradient(to bottom, rgba(147, 197, 253, 0.16) 0 1px, transparent 1px 128px),
+        repeating-linear-gradient(to right, rgba(147, 197, 253, 0.065) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(to bottom, rgba(147, 197, 253, 0.065) 0 1px, transparent 1px 16px);
+    }
+
+    .topbar {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px 18px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-badge {
+      background: rgba(15, 38, 88, 0.88);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 9px;
+    }
+
+    .brand-label {
+      font-size: 0.74rem;
+      letter-spacing: 1.6px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .top-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .top-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.28);
+    }
+
+    .wrap { max-width: 500px; margin: 0 auto; padding: 10px 18px 24px; }
+    .hero { text-align: center; padding: 14px 0 18px; }
+
+    .avatar-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+
+    .hero h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, #ffffff 10%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { font-size: 0.86rem; line-height: 1.5; color: var(--text-muted); max-width: 380px; margin: 0 auto; }
+
+    .music-strip {
+      margin: 12px 0 18px;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .music-left { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .stack-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .stack-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .stack-card:hover { border-color: var(--accent); }
+    .stack-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+
+    .stack-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(15, 38, 88, 0.9);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .stack-title-row { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; }
+    .stack-title { font-size: 0.92rem; font-weight: 700; }
+
+    .pill-mini {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(125, 211, 252, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+
+    .stack-sub { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .arrow { color: var(--text-muted); }
+
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-card h4 { font-size: 0.92rem; margin-bottom: 3px; }
+    .product-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; }
+    .price { font-size: 0.88rem; font-weight: 800; color: var(--accent); }
+
+    .btn-light {
+      background: var(--accent-btn);
+      color: var(--accent-btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-dark {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-buy {
+      background: var(--accent-btn);
+      color: var(--accent-btn-text);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    footer { text-align: center; padding: 28px 16px 10px; font-size: 0.72rem; line-height: 1.7; color: rgba(186, 230, 253, 0.72); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(4, 14, 38, 0.9);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px 11px;
+    }
+
+    .nav-item { background: none; border: none; color: var(--text-muted); font-size: 0.66rem; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav-item.active { color: #fff; font-weight: 700; }
+
+    .fake-buyer-toast {
+      position: fixed;
+      left: 14px;
+      bottom: 72px;
+      z-index: 60;
+      max-width: 285px;
+      background: rgba(6, 19, 46, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s ease, opacity 0.3s ease;
+    }
+
+    .fake-buyer-toast.show { transform: translateY(0); opacity: 1; }
+    .toast-avatar { width: 34px; height: 34px; border-radius: 10px; background: rgba(56, 189, 248, 0.2); border: 1px solid var(--border-strong); color: var(--accent); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .toast-text { font-size: 0.74rem; line-height: 1.35; }
+    .toast-time { font-size: 0.66rem; color: var(--success); margin-top: 2px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; background: rgba(7, 19, 48, 0.97); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .modal h3 { font-size: 1.04rem; margin-bottom: 10px; }
+
+    .amount-box { background: rgba(125, 211, 252, 0.12); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 10px; }
+    .amount-box .total { font-size: 1.42rem; font-weight: 800; color: var(--accent); }
+    .qris-box { background: #fff; padding: 12px; border-radius: 12px; text-align: center; margin: 10px 0; }
+    .qris-box img { width: 210px; max-width: 100%; border-radius: 8px; }
+    .warning-box { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; padding: 10px; border-radius: 10px; font-size: 0.77rem; line-height: 1.45; margin-bottom: 12px; }
+    .delivery-box { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .delivery-box p { font-size: 0.78rem; color: #d1fae5; margin-bottom: 8px; }
+
+    .form-group { margin-bottom: 9px; }
+    .form-group label { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; background: #040e26; border: 1px solid var(--border); color: var(--text-main); padding: 9px 10px; border-radius: 9px; font-size: 0.84rem; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding: 8px 0; }
+    .hint-box { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(125, 211, 252, 0.25); border-radius: 10px; padding: 9px; font-size: 0.72rem; line-height: 1.45; color: #bae6fd; margin-top: 8px; }
+    .divider { height: 1px; background: var(--border); margin: 13px 0; }
+    .music-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body>
+  <video id="bgVideo" autoplay muted loop playsinline></video>
+  <div class="bg-grid-overlay"></div>
+
+  <div class="topbar">
+    <div class="brand-chip" id="secretBrand" title="">
+      <span class="brand-badge">HS</span>
+      <span class="brand-label">OFFICIAL HULZ STORE</span>
+    </div>
+    <button class="top-btn" id="btnMusicToggle" title="Musik">🎵</button>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="avatar-box"><img id="bannerImg" src="" alt="Logo" /></div>
+      <div class="status-pill"><span class="status-dot"></span><span>STOREFRONT • OFFICIAL LINKS</span></div>
+      <h1 id="bannerTitle">HULZ STORE</h1>
+      <p id="bannerSub"></p>
+    </section>
+
+    <div class="music-strip">
+      <div class="music-left"><span>🎧</span><span id="musicStatus">Tap layar untuk mulai musik (Ganti tiap 20d)</span></div>
+      <strong id="musicTimer" style="color:var(--accent);">20s</strong>
+    </div>
+
+    <section id="homeView">
+      <div class="section-meta"><span>QUICK ACCESS</span><span id="blockCountLabel">4 blok</span></div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Cari blok atau produk..." />
+      <div class="stack-list" id="blocksStack"></div>
+    </section>
+
+    <section id="categoryView" style="display:none;">
+      <button class="back-btn" id="btnBack">← Kembali ke Blok</button>
+      <div class="section-meta"><span id="currentCatTitle">KATEGORI</span><span id="currentCatCount">0 item</span></div>
+      <div class="stack-list" id="productList"></div>
+    </section>
+
+    <footer><div><strong>HULZ STORE</strong></div><div>One page. Official access.</div><div>© 2026</div></footer>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <div class="fake-buyer-toast" id="fakeToast">
+    <div class="toast-avatar" id="toastAvatar">R</div>
+    <div>
+      <div class="toast-text" id="toastText"></div>
+      <div class="toast-time" id="toastTime"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="qrisModal">
+    <div class="modal">
+      <h3>Pembayaran QRIS</h3>
+      <p id="qrisProductName" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></p>
+      <div id="qrisStepPay">
+        <div class="amount-box">
+          <div style="font-size:0.7rem; color:var(--text-muted);">TRANSFER TEPAT SEJUMLAH:</div>
+          <div class="total" id="qrisTotalAmount">Rp 0</div>
+          <div style="font-size:0.73rem; color:#bae6fd; margin-top:4px;">Harga: <span id="qrisBase">Rp 0</span> + Kode Unik: <strong id="qrisCode">000</strong></div>
+        </div>
+        <div class="qris-box"><img id="qrisImageDisplay" src="" alt="QRIS" /></div>
+        <div class="warning-box"><strong>⚠️ PERINGATAN:</strong> Nominal pembayaran <strong>WAJIB</strong> sesuai sampai 3 digit kode unik. Jika tidak sesuai, <strong>pembayaran dianggap tidak sah</strong>.</div>
+        <button class="btn-light" style="width:100%;" id="btnConfirmPaid">Saya Sudah Transfer Sesuai Kode</button>
+      </div>
+      <div id="qrisStepDone" style="display:none;">
+        <div class="delivery-box">
+          <p><strong>✓ Konfirmasi Diterima!</strong><br/>Buka atau salin link unduhan:</p>
+          <a id="deliveryLinkBtn" href="#" target="_blank" rel="noopener" class="btn-light" style="width:100%; margin-bottom:8px;">⬇ Buka Link Download</a>
+          <button class="btn-dark" style="width:100%;" id="btnCopyDelivery">📋 Salin Link</button>
+        </div>
+      </div>
+      <button class="btn-dark" style="width:100%; margin-top:8px;" id="btnCloseQris">Tutup</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <h3>Panel Admin Rahasia</h3>
+      <div class="form-group"><label>URL Banner / Foto</label><input type="text" id="adminBannerUrl" /></div>
+      <div class="form-group"><label>URL Video Latar Belakang (.mp4)</label><input type="text" id="adminBgVideoUrl" /></div>
+      <div class="form-group"><label>Judul</label><input type="text" id="adminBannerTitle" /></div>
+      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminBannerSub" /></div>
+      <div class="form-group"><label>URL Foto QRIS</label><input type="text" id="adminQrisUrl" /></div>
+      <div class="toggle-row"><span>Pop-up Pembeli Palsu</span><input type="checkbox" id="adminFakePopupToggle" style="width:18px; height:18px;" /></div>
+      <button class="btn-light" style="width:100%;" id="btnSaveBanner">Simpan ke HP</button>
+
+      <div class="divider"></div>
+      <h4 style="font-size:0.88rem; margin-bottom:8px;">Tambah Produk</h4>
+      <div class="form-group"><label>Kategori</label><select id="adminProdCat"></select></div>
+      <div class="form-group"><label>Nama Produk</label><input type="text" id="adminProdName" /></div>
+      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminProdDesc" /></div>
+      <div class="form-group"><label>Harga</label><input type="number" id="adminProdPrice" /></div>
+      <div class="form-group"><label>Link MediaFire / Google Drive</label><input type="text" id="adminProdLink" /></div>
+      <button class="btn-light" style="width:100%;" id="btnAddProduct">+ Tambah Produk</button>
+
+      <div class="divider"></div>
+      <h4 style="font-size:0.88rem; margin-bottom:8px;">Musik Unlimited (Ganti 20d)</h4>
+      <div class="form-group"><label>Nama Lagu</label><input type="text" id="adminMusicName" /></div>
+      <div class="form-group"><label>URL MP3</label><input type="text" id="adminMusicUrl" /></div>
+      <button class="btn-light" style="width:100%;" id="btnAddMusic">+ Tambah Musik</button>
+      <div id="adminMusicList" style="margin-top:8px;"></div>
+
+      <div class="divider"></div>
+      <button class="btn-light" style="width:100%;" id="btnCopyFullHtml">📋 Salin index.html Siap Paste ke GitHub</button>
+      <div class="hint-box">Tidak perlu edit JSON lagi. Setelah klik salin, buka <strong>index.html</strong> di repo <strong>hulz-storee</strong>, hapus isinya, paste, lalu commit.</div>
+      <button class="btn-dark" style="width:100%; margin-top:10px;" id="btnCloseAdmin">Tutup</button>
+    </div>
+  </div>
+
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "hulz_store_simple_v1";
+    const FAKE_NAMES = ["Rizky Pratama", "Dimas Arya", "Fajar Nugroho", "Alya Putri", "Bagas Saputra", "Nabila Sari", "Arif Rahman", "Gilang Ramadhan", "Kevin Wijaya", "Rama Hidayat"];
+
+    const STORE_CONFIG = {
+      bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
+      bgVideoUrl: "",
+      bannerTitle: "HULZ STORE",
+      bannerSub: "Pilih blok kategori di bawah untuk melihat produk. Pembayaran QRIS wajib sesuai 3 digit kode unik.",
+      qrisUrl: "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=CONTOH-QRIS-HULZ-STORE",
+      fakePopupEnabled: true,
+      categories: [
+        { id: "cat1", icon: "📁", tag: "OFFICIAL", name: "File VIP", sub: "Paket file siap pakai & update cepat" },
+        { id: "cat2", icon: "⚙️", tag: "PRO", name: "Config", sub: "Optimasi performa & stabilitas" },
+        { id: "cat3", icon: "🎨", tag: "DESIGN", name: "Desain", sub: "Banner, logo & aset visual" },
+        { id: "cat4", icon: "⚡", tag: "FAST", name: "Jasa", sub: "Layanan digital & setup langsung" }
+      ],
+      products: [
+        { id: 1, catId: "cat1", name: "File Pack Basic", desc: "Akses cepat & ringan", price: 15000, link: "https://www.mediafire.com/" },
+        { id: 2, catId: "cat2", name: "Config Pro V1", desc: "Stabil untuk harian", price: 25000, link: "https://drive.google.com/" },
+        { id: 3, catId: "cat3", name: "Banner Minimalis", desc: "Resolusi HD siap upload", price: 20000, link: "https://drive.google.com/" },
+        { id: 4, catId: "cat4", name: "Jasa Setup Cepat", desc: "Pengerjaan prioritas", price: 35000, link: "https://www.mediafire.com/" }
+      ],
+      musicList: []
+    };
+
+    let state = structuredClone(STORE_CONFIG);
+    let isAdmin = false, activeCatId = null, searchQuery = "", currentDeliveryLink = "";
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) { try { state = { ...structuredClone(STORE_CONFIG), ...JSON.parse(saved) }; } catch (e) {} }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    let tapCount = 0, tapTimer = null;
+    function triggerSecretAdmin() {
+      playSFX("open");
+      if (!isAdmin && prompt("PIN Admin:") !== ADMIN_PIN) return alert("PIN salah!");
+      isAdmin = true; renderAll();
+      document.getElementById("adminModal").classList.add("open");
+    }
+    document.getElementById("secretBrand").addEventListener("click", () => {
+      tapCount++; clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+      if (tapCount >= 5) { tapCount = 0; triggerSecretAdmin(); }
+    });
+    document.addEventListener("keydown", (e) => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); triggerSecretAdmin(); } });
+
+    let audioCtx = null;
+    function playSFX(type = "click") {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        osc.type = type === "open" ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(type === "success" ? 523 : type === "open" ? 360 : 540, now);
+        osc.frequency.exponentialRampToValueAtTime(type === "success" ? 784 : 760, now + 0.1);
+        gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now); osc.stop(now + 0.18);
+      } catch (e) {}
+    }
+
+    function showFakeBuyerToast() {
+      if (!state.fakePopupEnabled || !state.products.length) return;
+      const name = FAKE_NAMES[Math.floor(Math.random() * FAKE_NAMES.length)];
+      const prod = state.products[Math.floor(Math.random() * state.products.length)];
+      document.getElementById("toastAvatar").textContent = name[0];
+      document.getElementById("toastText").innerHTML = `<strong>${name}</strong> baru saja membeli <strong>${prod.name}</strong>`;
+      document.getElementById("toastTime").textContent = `✓ Terverifikasi • ${Math.floor(1 + Math.random() * 12)} menit lalu`;
+      const t = document.getElementById("fakeToast");
+      t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 4200);
+    }
+    setTimeout(showFakeBuyerToast, 3500);
+    setInterval(showFakeBuyerToast, 12000);
+
+    const bgAudio = document.getElementById("bgAudio");
+    let musicIndex = 0, musicPlaying = false, countdown = 20, musicInterval = null;
+    function startMusicEngine() {
+      if (!state.musicList.length) { document.getElementById("musicStatus").textContent = "Belum ada musik"; document.getElementById("musicTimer").textContent = "--"; return; }
+      playCurrentTrack(); clearInterval(musicInterval); countdown = 20;
+      musicInterval = setInterval(() => {
+        if (!musicPlaying || !state.musicList.length) return;
+        countdown--; document.getElementById("musicTimer").textContent = countdown + "s";
+        if (countdown <= 0) { musicIndex = (musicIndex + 1) % state.musicList.length; playCurrentTrack(); countdown = 20; }
+      }, 1000);
+    }
+    function playCurrentTrack() {
+      const t = state.musicList[musicIndex]; if (!t) return;
+      bgAudio.src = t.url;
+      bgAudio.play().then(() => { musicPlaying = true; document.getElementById("musicStatus").textContent = "Playing: " + t.name; document.getElementById("btnMusicToggle").classList.add("active"); }).catch(() => {});
+    }
+    document.body.addEventListener("pointerdown", () => { if (!musicPlaying && state.musicList.length) startMusicEngine(); }, { once: true });
+    document.getElementById("btnMusicToggle").addEventListener("click", () => {
+      playSFX("click");
+      if (!state.musicList.length) return alert("Belum ada musik.");
+      if (musicPlaying) { bgAudio.pause(); musicPlaying = false; document.getElementById("btnMusicToggle").classList.remove("active"); document.getElementById("musicStatus").textContent = "Musik Dijeda"; }
+      else startMusicEngine();
+    });
+
+    function formatRp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
+
+    function applyBgVideo() {
+      const vid = document.getElementById("bgVideo"), url = (state.bgVideoUrl || "").trim();
+      if (url) { if (vid.getAttribute("src") !== url) { vid.src = url; vid.load(); } vid.style.display = "block"; vid.play().catch(() => {}); }
+      else { vid.pause(); vid.removeAttribute("src"); vid.style.display = "none"; }
+    }
+
+    function renderAll() {
+      applyBgVideo();
+      document.getElementById("bannerImg").src = state.bannerUrl;
+      document.getElementById("bannerTitle").textContent = state.bannerTitle;
+      document.getElementById("bannerSub").textContent = state.bannerSub;
+      document.getElementById("blockCountLabel").textContent = state.categories.length + " blok";
+
+      const stack = document.getElementById("blocksStack"); stack.innerHTML = "";
+      const q = searchQuery.toLowerCase();
+      state.categories.filter(c => !q || c.name.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q) || state.products.some(p => p.catId === c.id && p.name.toLowerCase().includes(q))).forEach(cat => {
+        const count = state.products.filter(p => p.catId === cat.id).length;
+        const el = document.createElement("div"); el.className = "stack-card";
+        el.innerHTML = `<div class="stack-left"><div class="stack-icon">${cat.icon}</div><div style="min-width:0;"><div class="stack-title-row"><span class="stack-title">${cat.name}</span><span class="pill-mini">${cat.tag || "BLK"}</span></div><div class="stack-sub">${cat.sub} • ${count} produk</div></div></div><span class="arrow">↗</span>`;
+        el.onclick = () => { playSFX("open"); openCategory(cat.id); }; stack.appendChild(el);
+      });
+
+      const nav = document.getElementById("bottomNav");
+      nav.innerHTML = `<button class="nav-item ${!activeCatId ? "active" : ""}" onclick="goHome()"><span>🏠</span>Home</button>`;
+      state.categories.forEach(cat => {
+        const b = document.createElement("button"); b.className = "nav-item " + (activeCatId === cat.id ? "active" : "");
+        b.innerHTML = `<span>${cat.icon}</span>${cat.name}`; b.onclick = () => { playSFX("click"); openCategory(cat.id); }; nav.appendChild(b);
+      });
+
+      if (activeCatId) renderProducts(activeCatId);
+      renderAdminControls();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderAll(); });
+    function goHome() { playSFX("click"); activeCatId = null; document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderAll(); }
+    function openCategory(catId) { activeCatId = catId; document.getElementById("homeView").style.display = "none"; document.getElementById("categoryView").style.display = "block"; const cat = state.categories.find(c => c.id === catId); document.getElementById("currentCatTitle").textContent = (cat ? cat.name : "PRODUK").toUpperCase(); renderProducts(catId); renderAll(); }
+
+    function renderProducts(catId) {
+      const list = document.getElementById("productList");
+      const items = state.products.filter(p => p.catId === catId && (!searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase())));
+      document.getElementById("currentCatCount").textContent = items.length + " item"; list.innerHTML = "";
+      if (!items.length) { list.innerHTML = `<div class="stack-card"><span class="stack-sub">Belum ada produk di blok ini.</span></div>`; return; }
+      items.forEach(prod => {
+        const card = document.createElement("div"); card.className = "product-card";
+        card.innerHTML = `<div><h4>${prod.name}</h4><p>${prod.desc}</p><div class="price">${formatRp(prod.price)}</div>${isAdmin ? `<button class="btn-del" onclick="deleteProduct(${prod.id})">Hapus</button>` : ""}</div><button class="btn-buy" onclick="openQris(${prod.id})">Beli</button>`;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("btnBack").onclick = goHome;
+
+    function openQris(prodId) {
+      playSFX("open");
+      const prod = state.products.find(p => p.id === prodId); if (!prod) return;
+      const code = Math.floor(100 + Math.random() * 899);
+      currentDeliveryLink = (prod.link || "").trim();
+      document.getElementById("qrisProductName").textContent = prod.name;
+      document.getElementById("qrisBase").textContent = formatRp(prod.price);
+      document.getElementById("qrisCode").textContent = code;
+      document.getElementById("qrisTotalAmount").textContent = formatRp(Number(prod.price) + code);
+      document.getElementById("qrisImageDisplay").src = state.qrisUrl;
+      document.getElementById("qrisStepPay").style.display = "block";
+      document.getElementById("qrisStepDone").style.display = "none";
+      document.getElementById("qrisModal").classList.add("open");
+    }
+
+    document.getElementById("btnConfirmPaid").onclick = () => {
+      playSFX("success");
+      if (currentDeliveryLink) { document.getElementById("qrisStepPay").style.display = "none"; document.getElementById("qrisStepDone").style.display = "block"; document.getElementById("deliveryLinkBtn").href = currentDeliveryLink; }
+      else { alert("Konfirmasi diterima."); document.getElementById("qrisModal").classList.remove("open"); }
+    };
+    document.getElementById("btnCopyDelivery").onclick = () => { if (currentDeliveryLink) { navigator.clipboard?.writeText(currentDeliveryLink); playSFX("click"); alert("Link disalin!"); } };
+    document.getElementById("btnCloseQris").onclick = () => { playSFX("click"); document.getElementById("qrisModal").classList.remove("open"); };
+    document.getElementById("btnCloseAdmin").onclick = () => { playSFX("click"); document.getElementById("adminModal").classList.remove("open"); };
+
+    function renderAdminControls() {
+      document.getElementById("adminBannerUrl").value = state.bannerUrl;
+      document.getElementById("adminBgVideoUrl").value = state.bgVideoUrl || "";
+      document.getElementById("adminBannerTitle").value = state.bannerTitle;
+      document.getElementById("adminBannerSub").value = state.bannerSub;
+      document.getElementById("adminQrisUrl").value = state.qrisUrl;
+      document.getElementById("adminFakePopupToggle").checked = Boolean(state.fakePopupEnabled);
+      const sel = document.getElementById("adminProdCat"); sel.innerHTML = "";
+      state.categories.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
+      const ml = document.getElementById("adminMusicList"); ml.innerHTML = "";
+      state.musicList.forEach((m, i) => { const r = document.createElement("div"); r.className = "music-item"; r.innerHTML = `<span>${m.name}</span><button class="btn-del" style="margin:0;" onclick="deleteMusic(${i})">Hapus</button>`; ml.appendChild(r); });
+    }
+
+    document.getElementById("btnSaveBanner").onclick = () => {
+      state.bannerUrl = document.getElementById("adminBannerUrl").value.trim() || state.bannerUrl;
+      state.bgVideoUrl = document.getElementById("adminBgVideoUrl").value.trim();
+      state.bannerTitle = document.getElementById("adminBannerTitle").value.trim() || state.bannerTitle;
+      state.bannerSub = document.getElementById("adminBannerSub").value.trim() || state.bannerSub;
+      state.qrisUrl = document.getElementById("adminQrisUrl").value.trim() || state.qrisUrl;
+      state.fakePopupEnabled = document.getElementById("adminFakePopupToggle").checked;
+      saveState(); playSFX("success"); renderAll(); alert("Tersimpan di HP!");
+    };
+
+    document.getElementById("btnAddProduct").onclick = () => {
+      const catId = document.getElementById("adminProdCat").value;
+      const name = document.getElementById("adminProdName").value.trim();
+      const desc = document.getElementById("adminProdDesc").value.trim();
+      const price = Number(document.getElementById("adminProdPrice").value);
+      const link = document.getElementById("adminProdLink").value.trim();
+      if (!name || !price) return alert("Nama & harga wajib diisi!");
+      state.products.push({ id: Date.now(), catId, name, desc: desc || "Produk digital", price, link });
+      saveState(); playSFX("success");
+      document.getElementById("adminProdName").value = ""; document.getElementById("adminProdDesc").value = ""; document.getElementById("adminProdPrice").value = ""; document.getElementById("adminProdLink").value = "";
+      renderAll(); alert("Produk ditambahkan!");
+    };
+
+    function deleteProduct(id) { if (!confirm("Hapus produk?")) return; state.products = state.products.filter(p => p.id !== id); saveState(); playSFX("click"); renderAll(); }
+    document.getElementById("btnAddMusic").onclick = () => {
+      const name = document.getElementById("adminMusicName").value.trim() || "Track " + (state.musicList.length + 1);
+      const url = document.getElementById("adminMusicUrl").value.trim();
+      if (!url) return alert("Masukkan URL MP3!");
+      state.musicList.push({ name, url }); saveState(); playSFX("success");
+      document.getElementById("adminMusicName").value = ""; document.getElementById("adminMusicUrl").value = "";
+      renderAdminControls(); alert("Musik ditambahkan!");
+    };
+    function deleteMusic(i) { state.musicList.splice(i, 1); saveState(); playSFX("click"); renderAdminControls(); }
+
+    document.getElementById("btnCopyFullHtml").onclick = () => {
+      const currentScript = document.querySelector("script:last-of-type").textContent;
+      const updatedScript = currentScript.replace(/const STORE_CONFIG = \{[\s\S]*?\n    \};/, "const STORE_CONFIG = " + JSON.stringify(state, null, 2) + ";");
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(currentScript, updatedScript);
+      navigator.clipboard?.writeText(fullHtml).then(() => { playSFX("success"); alert("index.html siap paste tersalin! Timpa isi index.html di GitHub lalu commit."); }).catch(() => prompt("Salin manual:", fullHtml));
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
