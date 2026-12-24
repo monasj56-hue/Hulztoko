@@ -1,607 +1,552 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HULZ STORE — Official Storefront</title>
-  <style>
-    :root {
-      --surface: rgba(8, 23, 58, 0.72);
-      --surface-soft: rgba(12, 34, 82, 0.56);
-      --border: rgba(147, 197, 253, 0.22);
-      --border-strong: rgba(125, 211, 252, 0.48);
-      --accent: #7dd3fc;
-      --accent-btn: #dbeafe;
-      --accent-btn-text: #05122b;
-      --text-main: #f8fafc;
-      --text-muted: #bfdbfe;
-      --success: #34d399;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { min-height: 100vh; color: var(--text-main); padding-bottom: 88px; overflow-x: hidden; background-color: #091f4d; position: relative; }
-    #bgVideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; display: none; filter: brightness(0.38) saturate(1.12); }
-    .bg-grid-overlay { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(circle at 50% 24%, rgba(56, 189, 248, 0.18) 0%, rgba(9, 27, 68, 0.72) 55%, rgba(3, 10, 26, 0.95) 100%), repeating-linear-gradient(to right, rgba(147, 197, 253, 0.16) 0 1px, transparent 1px 128px), repeating-linear-gradient(to bottom, rgba(147, 197, 253, 0.16) 0 1px, transparent 1px 128px), repeating-linear-gradient(to right, rgba(147, 197, 253, 0.06) 0 1px, transparent 1px 16px), repeating-linear-gradient(to bottom, rgba(147, 197, 253, 0.06) 0 1px, transparent 1px 16px); }
-    .reveal { opacity: 0; transform: translateY(18px) scale(0.985); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
-    .topbar { max-width: 520px; margin: 0 auto; padding: 16px 18px 8px; display: flex; justify-content: space-between; align-items: center; }
-    .brand-chip { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; }
-    .brand-badge { background: rgba(15, 38, 88, 0.88); border: 1px solid var(--border-strong); color: var(--accent); font-size: 0.72rem; font-weight: 800; padding: 6px 9px; border-radius: 10px; }
-    .brand-label { font-size: 0.72rem; letter-spacing: 1.7px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
-    .top-btn { width: 38px; height: 38px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); display: grid; place-items: center; cursor: pointer; font-size: 15px; }
-    .top-btn.active { border-color: var(--accent); box-shadow: 0 0 16px rgba(125, 211, 252, 0.3); }
-    .wrap { max-width: 520px; margin: 0 auto; padding: 8px 18px 20px; }
-    .hero { text-align: center; padding: 10px 0 16px; }
-    .avatar-box { width: 86px; height: 86px; margin: 0 auto 12px; border-radius: 24px; overflow: hidden; background: var(--surface); border: 1px solid var(--border-strong); }
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.66rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
-    .hero h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 6px; background: linear-gradient(180deg, #ffffff 15%, #bae6fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 0.83rem; line-height: 1.5; color: var(--text-muted); max-width: 390px; margin: 0 auto; }
-    .music-strip { margin: 12px 0 16px; padding: 10px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); }
-    .section-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; font-weight: 700; }
-    .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; color: var(--text-main); font-size: 0.85rem; margin-bottom: 12px; outline: none; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-    .cat-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px 14px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 120px; }
-    .cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .cat-icon { width: 38px; height: 38px; border-radius: 12px; background: rgba(15, 42, 96, 0.9); border: 1px solid var(--border); display: grid; place-items: center; font-size: 1.1rem; }
-    .pill-mini { font-size: 0.58rem; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(125, 211, 252, 0.15); color: var(--accent); border: 1px solid rgba(125, 211, 252, 0.3); }
-    .cat-name { font-size: 0.94rem; font-weight: 700; margin-bottom: 3px; }
-    .cat-sub { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; }
-    .home-block { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
-    .home-block h3 { font-size: 1rem; margin-bottom: 6px; }
-    .home-block p.lead { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
-    .why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .why-item { background: rgba(5, 16, 42, 0.72); border: 1px solid rgba(147, 197, 253, 0.18); border-radius: 13px; padding: 11px; }
-    .why-item strong { display: block; font-size: 0.8rem; color: var(--accent); margin-bottom: 3px; }
-    .why-item span { font-size: 0.71rem; color: var(--text-muted); }
-    .tutorial-box { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-strong); background: #040e26; }
-    .tutorial-box video { width: 100%; max-height: 240px; object-fit: cover; display: block; }
-    .tutorial-anim { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .step-chip { border: 1px solid rgba(125, 211, 252, 0.28); border-radius: 11px; padding: 9px; font-size: 0.7rem; color: var(--text-muted); }
-    .step-chip strong { display: block; color: var(--accent); margin-bottom: 2px; }
-    .back-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); padding: 8px 14px; border-radius: 11px; font-size: 0.8rem; cursor: pointer; margin-bottom: 12px; }
-    .stack-list { display: flex; flex-direction: column; gap: 12px; }
-    .product-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .product-card { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .price { font-size: 0.88rem; font-weight: 800; color: var(--accent); }
-    .fomo-bar { padding: 8px 14px; background: rgba(251, 191, 36, 0.12); border-top: 1px solid rgba(251, 191, 36, 0.28); font-size: 0.71rem; color: #fde68a; }
-    .testi-section { margin-top: 22px; }
-    .testi-scroll { max-height: 360px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-    .testi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .testi-media { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-    .testi-body { padding: 10px 11px; }
-    .btn-light { background: var(--accent-btn); color: var(--accent-btn-text); border: none; border-radius: 12px; padding: 11px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; }
-    .btn-dark { background: var(--surface); color: var(--text-main); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 0.82rem; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; }
-    .btn-buy { background: var(--accent-btn); color: var(--accent-btn-text); border: none; padding: 9px 14px; border-radius: 11px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .btn-del { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; padding: 5px 8px; border-radius: 8px; font-size: 0.7rem; cursor: pointer; margin-top: 4px; }
-    footer { text-align: center; padding: 24px 16px 8px; font-size: 0.72rem; color: rgba(186, 230, 253, 0.72); }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(4, 14, 38, 0.92); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 4px 11px; }
-    .nav-item { background: none; border: none; color: var(--text-muted); font-size: 0.66rem; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-item.active { color: #fff; font-weight: 700; }
-    .fake-buyer-toast { position: fixed; right: 14px; bottom: 72px; z-index: 60; max-width: 280px; background: rgba(6, 19, 46, 0.95); border: 1px solid var(--border-strong); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; transform: translateY(140%); opacity: 0; pointer-events: none; transition: 0.35s ease; }
-    .fake-buyer-toast.show { transform: translateY(0); opacity: 1; }
-    .toast-avatar { width: 32px; height: 32px; border-radius: 10px; background: rgba(56, 189, 248, 0.2); color: var(--accent); font-weight: 800; display: grid; place-items: center; }
-    .toast-time { font-size: 0.64rem; color: var(--success); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: rgba(7, 19, 48, 0.97); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
-    .modal h3 { font-size: 1.04rem; margin-bottom: 10px; }
-    .amount-box { background: rgba(125, 211, 252, 0.12); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 10px; }
-    .amount-box .total { font-size: 1.42rem; font-weight: 800; color: var(--accent); }
-    .qris-box { background: #fff; padding: 12px; border-radius: 12px; text-align: center; margin: 10px 0; }
-    .qris-box img { width: 210px; max-width: 100%; border-radius: 8px; }
-    .warning-box { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; padding: 10px; border-radius: 10px; font-size: 0.77rem; margin-bottom: 12px; }
-    .delivery-box { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
-    .form-group { margin-bottom: 9px; }
-    .form-group label { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; background: #040e26; border: 1px solid var(--border); color: var(--text-main); padding: 9px 10px; border-radius: 9px; font-size: 0.84rem; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding: 8px 0; }
-    .divider { height: 1px; background: var(--border); margin: 13px 0; }
-    .music-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.77rem; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HULZ STORE — Official Storefront</title>
+<meta name="theme-color" content="#0a0d17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0d17;--glass:rgba(255,255,255,.045);--line:rgba(232,205,150,.18);--line2:rgba(232,205,150,.45);--gold:#e8cd96;--gold2:#b9935a;--text:#f5f1e8;--muted:#a9abbd;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:100px;overflow-x:hidden}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#bgVideo,.aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#bgVideo{object-fit:cover;opacity:.32}
+#bgImage{position:fixed;inset:0;z-index:-2;background:center/cover;opacity:.28;pointer-events:none}
+.aurora{z-index:-1;background:radial-gradient(60% 40% at 15% 8%,rgba(185,147,90,.20),transparent 70%),radial-gradient(55% 45% at 92% 30%,rgba(92,108,190,.22),transparent 70%),radial-gradient(70% 45% at 40% 100%,rgba(130,80,140,.16),transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-24px,0) scale(1.06)}}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+.topbar{max-width:520px;margin:0 auto;padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;user-select:none;font-size:.66rem;letter-spacing:.28em;font-weight:700;color:var(--muted)}
+.mono{width:36px;height:36px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font:700 1rem var(--serif);color:var(--gold);letter-spacing:0}
+.round{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--line)}
+.round.on{border-color:var(--gold);box-shadow:0 0 18px rgba(232,205,150,.35)}
+.hero{text-align:center;padding:30px 0 22px}
+.logo{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;padding:4px;background:linear-gradient(140deg,var(--gold),transparent 45%,var(--gold2))}
+.logo>div{width:100%;height:100%;border-radius:50%;background:#11152400 center/cover;background-color:#111524;display:grid;place-items:center;font:600 2.4rem var(--serif);color:var(--gold)}
+.kicker{font-size:.62rem;letter-spacing:.38em;color:var(--gold);text-transform:uppercase}
+h1{font:600 3rem/1.05 var(--serif);margin:10px 0;background:linear-gradient(100deg,#fff 20%,var(--gold) 50%,#fff 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.sub{font-size:.85rem;line-height:1.7;color:var(--muted)}
+.rule{width:60px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.music{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:.74rem;color:var(--muted);border-radius:99px}
+.music b{color:var(--gold)}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px}
+.head h2{font:600 1.6rem var(--serif)}
+.head span{font-size:.62rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.field{width:100%;background:rgba(5,7,14,.65);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.field:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
+.tile{overflow:hidden;text-align:left;transition:border-color .3s,transform .3s}
+.tile:active{transform:scale(.97)}.tile:hover{border-color:var(--line2)}
+.cover{aspect-ratio:4/3;background:center/cover;display:grid;place-items:center;font-size:2rem;position:relative;overflow:hidden}
+.cover.art::before,.cover.art::after{content:"";position:absolute;border:1px solid rgba(232,205,150,.3);border-radius:50%;width:80%;aspect-ratio:1;top:-30%;right:-25%}
+.cover.art::after{width:55%;top:auto;bottom:-28%;right:auto;left:-12%}
+.tile-body{padding:12px 14px 15px}
+.tile-body strong{display:block;font:600 1.2rem var(--serif)}
+.tile-body small{font-size:.7rem;color:var(--muted);line-height:1.5;display:block}
+.list{display:flex;flex-direction:column;gap:13px}
+.product{padding:14px;display:flex;gap:13px;align-items:center}
+.thumb{width:74px;height:90px;flex:none;border-radius:14px;background:center/cover;display:grid;place-items:center;font-size:1.5rem}
+.info{flex:1;min-width:0}
+.info h3{font:600 1.2rem var(--serif)}
+.info p{font-size:.72rem;color:var(--muted);margin:2px 0 5px}
+.price{color:var(--gold);font-weight:800;font-size:.88rem}
+.tag{display:inline-block;font-size:.62rem;border:1px solid var(--line2);color:var(--gold);border-radius:99px;padding:2px 9px;margin-top:6px}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:11px 18px;font-size:.8rem;font-weight:700;text-decoration:none;color:var(--text)}
+.btn.gold{background:linear-gradient(120deg,#f4dfb2,var(--gold2));color:#17110a;border:0}
+.btn.red{color:#ffb4b4;border-color:rgba(255,120,120,.4)}
+.btn.sm{padding:7px 13px;font-size:.7rem}
+.btn.full{width:100%;margin-top:9px}
+.btn:disabled{opacity:.5}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.why>div{padding:15px}.why strong{display:block;font:600 1.1rem var(--serif);color:var(--gold)}.why span{font-size:.72rem;color:var(--muted)}
+.steps{padding:6px 18px}
+.step{display:flex;gap:15px;align-items:center;padding:13px 0;font-size:.78rem;color:var(--muted)}
+.step+.step{border-top:1px solid var(--line)}.step i{font:600 1.8rem var(--serif);color:var(--gold);width:22px}.step b{display:block;color:var(--text)}
+#tutorialVideo{width:100%;border-radius:18px;margin-bottom:12px;max-height:320px;background:#000}
+.testi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.testi figure{overflow:hidden}.testi img,.testi video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.testi figcaption{padding:10px 12px;font-size:.7rem;color:var(--muted)}.testi figcaption b{display:block;color:var(--text);font-size:.77rem}
+.back{margin-top:18px}
+footer{text-align:center;padding:40px 0 10px;font-size:.66rem;letter-spacing:.24em;color:var(--muted)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;z-index:20;display:flex;overflow-x:auto;background:rgba(12,15,28,.88);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px}
+nav button{flex:1 0 68px;background:none;border:0;font-size:.62rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:18px;padding:6px 2px}
+nav button span{font-size:1rem}nav button.on{color:var(--gold);background:rgba(232,205,150,.1)}
+/* animasi gulir */
+.reveal{opacity:0;transform:translateY(38px) scale(.96);filter:blur(7px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,4,9,.86);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#10131f;border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px 20px 32px;animation:up .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet h3{font:600 1.6rem var(--serif);margin-bottom:8px}
+.amount{text-align:center;border:1px dashed var(--line2);border-radius:18px;padding:14px;margin:12px 0}
+.amount b{display:block;font:700 2.1rem var(--serif);color:var(--gold)}
+.amount small,.note{font-size:.72rem;color:var(--muted);line-height:1.6}
+.qris{background:#fff;border-radius:18px;padding:12px;text-align:center;color:#111;font-size:.8rem}.qris img{width:230px;max-width:100%}
+label{display:block;font-size:.72rem;color:var(--muted);margin:11px 0 4px}
+.upload{display:flex;gap:8px}.upload .field{min-width:0;flex:1}.upload .btn{flex:none;margin:0;font-size:.72rem}
+details{border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin-top:11px}
+summary{font-weight:700;font-size:.84rem;cursor:pointer;color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.76rem}
+.row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row div{display:flex;gap:5px;flex:none}
+#toast{position:fixed;left:20px;right:20px;top:14px;z-index:80;max-width:480px;margin:0 auto;background:#1b2033;border:1px solid var(--line2);border-radius:16px;padding:12px 16px;font-size:.78rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
+</style>
 </head>
 <body>
-  <video id="bgVideo" autoplay muted loop playsinline></video>
-  <div class="bg-grid-overlay"></div>
+<video id="bgVideo" muted loop playsinline hidden></video>
+<div id="bgImage" hidden></div>
+<div class="aurora"></div>
 
-  <div class="topbar">
-    <div class="brand-chip" id="secretBrand">
-      <span class="brand-badge">HS</span>
-      <span class="brand-label">OFFICIAL HULZ STORE</span>
-    </div>
-    <button class="top-btn" id="btnMusicToggle">🎵</button>
-  </div>
+<header class="topbar">
+  <div class="brand" id="brand"><span class="mono">H</span>OFFICIAL STORE</div>
+  <button class="round" id="musicBtn" aria-label="Musik">♫</button>
+</header>
 
-  <main class="wrap">
-    <section class="hero reveal">
-      <div class="avatar-box"><img id="bannerImg" src="" alt="Logo" /></div>
-      <div class="status-pill"><span class="status-dot"></span><span>STOREFRONT • OFFICIAL LINKS</span></div>
-      <h1 id="bannerTitle">HULZ STORE</h1>
-      <p id="bannerSub"></p>
-    </section>
+<main class="wrap">
+  <section class="hero reveal">
+    <div class="logo"><div id="logo">H</div></div>
+    <div class="kicker">Digital Creative Atelier</div>
+    <h1 id="title">HULZ STORE</h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="rule"></div>
+  </section>
 
-    <div class="music-strip reveal">
-      <div class="music-left"><span>🎧</span><span id="musicStatus">Tap layar untuk mulai musik (Ganti tiap 20d)</span></div>
-      <strong id="musicTimer" style="color:var(--accent);">20s</strong>
-    </div>
+  <div class="card music reveal" id="musicBar" hidden><span id="musicName">Ketuk ♫ untuk memutar musik</span><b id="musicTime"></b></div>
 
-    <section id="homeView">
-      <div class="section-meta reveal"><span>QUICK ACCESS</span><span id="blockCountLabel">4 blok</span></div>
-      <input type="text" class="search-box reveal" id="searchInput" placeholder="Cari blok atau produk..." />
-      <div class="grid-2" id="blocksGrid"></div>
+  <div id="home">
+    <div class="head reveal"><h2>Koleksi</h2><span id="catCount"></span></div>
+    <input class="field reveal" id="search" placeholder="Cari kategori atau produk…">
+    <div id="searchResult" class="list" style="margin-top:13px"></div>
+    <div class="grid" id="cats"></div>
 
-      <div class="home-block reveal" id="whySection">
-        <h3>Kenapa Pilih HULZ STORE?</h3>
-        <p class="lead">Akses cepat, file terkurasi, dan alur transaksi langsung.</p>
-        <div class="why-list" id="whyList"></div>
-      </div>
+    <div class="head reveal"><h2>Kenapa Kami</h2></div>
+    <div class="why" id="why"></div>
 
-      <div class="home-block reveal" id="tutorialSection">
-        <h3>Tata Cara Membayar</h3>
-        <p class="lead">Ikuti langkah ini sebelum konfirmasi pembayaran QRIS.</p>
-        <div class="tutorial-box">
-          <video id="tutorialVideo" controls muted playsinline preload="metadata" style="display:none;"></video>
-          <div class="tutorial-anim">
-            <div class="step-chip"><strong>1. Pilih Item</strong>Klik Beli pada blok.</div>
-            <div class="step-chip"><strong>2. Kode Unik</strong>Transfer 3 digit akhir.</div>
-            <div class="step-chip"><strong>3. Ambil File</strong>Konfirmasi & buka link.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="categoryView" style="display:none;">
-      <button class="back-btn" id="btnBack">← Kembali ke Blok</button>
-      <div class="section-meta"><span id="currentCatTitle">KATEGORI</span><span id="currentCatCount">0 item</span></div>
-      <div class="stack-list" id="productList"></div>
-    </section>
-
-    <div class="testi-section reveal">
-      <div class="section-meta"><span>TESTIMONI PEMBELI</span><span id="testiCountLabel">0 item</span></div>
-      <div class="testi-scroll" id="testiScroll"></div>
-    </div>
-
-    <footer><div><strong>HULZ STORE</strong></div><div>One page. Official access.</div><div>© 2026</div></footer>
-  </main>
-
-  <nav class="bottom-nav" id="bottomNav"></nav>
-
-  <div class="fake-buyer-toast" id="fakeToast">
-    <div class="toast-avatar" id="toastAvatar">R</div>
-    <div><div class="toast-text" id="toastText"></div><div class="toast-time" id="toastTime"></div></div>
-  </div>
-
-  <div class="modal-backdrop" id="qrisModal">
-    <div class="modal">
-      <h3>Pembayaran QRIS</h3>
-      <p id="qrisProductName" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;"></p>
-      <div id="qrisStepPay">
-        <div class="amount-box">
-          <div style="font-size:0.7rem; color:var(--text-muted);">TRANSFER TEPAT SEJUMLAH:</div>
-          <div class="total" id="qrisTotalAmount">Rp 0</div>
-          <div style="font-size:0.73rem; color:#bae6fd; margin-top:4px;">Harga: <span id="qrisBase">Rp 0</span> + Kode Unik: <strong id="qrisCode">000</strong></div>
-        </div>
-        <div class="qris-box"><img id="qrisImageDisplay" src="" alt="QRIS" /></div>
-        <div class="warning-box"><strong>⚠️ PERINGATAN:</strong> Nominal pembayaran <strong>WAJIB</strong> sesuai sampai 3 digit kode unik.</div>
-        <button class="btn-light" style="width:100%;" id="btnConfirmPaid">Saya Sudah Transfer Sesuai Kode</button>
-      </div>
-      <div id="qrisStepDone" style="display:none;">
-        <div class="delivery-box">
-          <p><strong>✓ Konfirmasi Diterima!</strong></p>
-          <a id="deliveryLinkBtn" href="#" target="_blank" rel="noopener" class="btn-light" style="width:100%; margin-bottom:8px;">⬇ Buka Link Download</a>
-          <button class="btn-dark" style="width:100%;" id="btnCopyDelivery">📋 Salin Link</button>
-        </div>
-      </div>
-      <button class="btn-dark" style="width:100%; margin-top:8px;" id="btnCloseQris">Tutup</button>
+    <div class="head reveal"><h2>Cara Membayar</h2></div>
+    <video id="tutorialVideo" controls playsinline preload="metadata" hidden></video>
+    <div class="card steps reveal">
+      <div class="step"><i>1</i><div><b>Pilih produk</b>Ketuk tombol Beli.</div></div>
+      <div class="step"><i>2</i><div><b>Bayar via QRIS</b>Nominal harus sama sampai 3 digit terakhir.</div></div>
+      <div class="step"><i>3</i><div><b>Terima file</b>Buka link atau kirim bukti ke admin.</div></div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
-    <div class="modal">
-      <h3>Panel Admin Rahasia (Auto-Push GitHub)</h3>
-
-      <div class="form-group"><label>GitHub Owner</label><input type="text" id="ghOwner" placeholder="monasj56-hue" /></div>
-      <div class="form-group"><label>GitHub Repo</label><input type="text" id="ghRepo" placeholder="Hulztoko" /></div>
-      <div class="form-group"><label>Branch</label><input type="text" id="ghBranch" placeholder="main" /></div>
-      <div class="form-group"><label>Fine-grained PAT (hanya di memori sesi ini)</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" /></div>
-      <button class="btn-dark" style="width:100%;" id="btnSaveGhAuth">Simpan Koneksi API di Sesi Ini</button>
-
-      <div class="divider"></div>
-      <div class="form-group"><label>URL Banner / Logo</label><input type="text" id="adminBannerUrl" /></div>
-      <div class="form-group"><label>URL Video Latar Belakang (.mp4)</label><input type="text" id="adminBgVideoUrl" /></div>
-      <div class="form-group"><label>URL Video Tutorial Bayar (Home)</label><input type="text" id="adminTutorialVideoUrl" /></div>
-      <div class="form-group"><label>Judul</label><input type="text" id="adminBannerTitle" /></div>
-      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminBannerSub" /></div>
-      <div class="form-group"><label>URL Foto QRIS</label><input type="text" id="adminQrisUrl" /></div>
-      <div class="toggle-row"><span>Pop-up Pembeli Palsu</span><input type="checkbox" id="adminFakePopupToggle" style="width:18px; height:18px;" /></div>
-      <button class="btn-dark" style="width:100%;" id="btnSaveBanner">Simpan Draft ke HP</button>
-
-      <div class="divider"></div>
-      <h4 style="font-size:0.88rem; margin-bottom:8px;">Tambah Produk + FOMO</h4>
-      <div class="form-group"><label>Kategori</label><select id="adminProdCat"></select></div>
-      <div class="form-group"><label>Nama Produk</label><input type="text" id="adminProdName" /></div>
-      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminProdDesc" /></div>
-      <div class="form-group"><label>Harga</label><input type="number" id="adminProdPrice" /></div>
-      <div class="form-group"><label>Caption FOMO</label><input type="text" id="adminProdFomo" /></div>
-      <div class="form-group"><label>Link MediaFire / Google Drive</label><input type="text" id="adminProdLink" /></div>
-      <button class="btn-dark" style="width:100%;" id="btnAddProduct">+ Tambah Produk</button>
-
-      <div class="divider"></div>
-      <h4 style="font-size:0.88rem; margin-bottom:8px;">Tambah Testimoni (Foto / Video)</h4>
-      <div class="form-group"><label>Tipe</label><select id="adminTestiType"><option value="image">Foto</option><option value="video">Video (.mp4)</option></select></div>
-      <div class="form-group"><label>Nama</label><input type="text" id="adminTestiName" /></div>
-      <div class="form-group"><label>URL Foto / Video</label><input type="text" id="adminTestiUrl" /></div>
-      <div class="form-group"><label>Catatan</label><input type="text" id="adminTestiNote" /></div>
-      <button class="btn-dark" style="width:100%;" id="btnAddTesti">+ Tambah Testimoni</button>
-
-      <div class="divider"></div>
-      <h4 style="font-size:0.88rem; margin-bottom:8px;">Musik (Ganti 20d)</h4>
-      <div class="form-group"><label>Nama Lagu</label><input type="text" id="adminMusicName" /></div>
-      <div class="form-group"><label>URL MP3</label><input type="text" id="adminMusicUrl" /></div>
-      <button class="btn-dark" style="width:100%;" id="btnAddMusic">+ Tambah Musik</button>
-      <div id="adminMusicList" style="margin-top:8px;"></div>
-
-      <div class="divider"></div>
-      <button class="btn-light" style="width:100%;" id="btnPublishGitHub">🚀 Publish ke GitHub (Tanpa Buka Repo)</button>
-      <p id="ghStatusMsg" style="font-size:0.74rem; color:var(--accent); margin-top:8px; text-align:center;"></p>
-      <button class="btn-dark" style="width:100%; margin-top:10px;" id="btnCloseAdmin">Tutup & Logout Admin</button>
-    </div>
+  <div id="category" hidden>
+    <button class="btn sm back" id="backBtn">← Kembali</button>
+    <div class="head"><h2 id="catTitle"></h2><span id="itemCount"></span></div>
+    <div class="list" id="products"></div>
   </div>
 
-  <audio id="bgAudio" preload="auto"></audio>
+  <section id="testiSection" hidden>
+    <div class="head reveal"><h2>Testimoni</h2><span id="testiCount"></span></div>
+    <div class="testi" id="testis"></div>
+  </section>
+  <footer>HULZ STORE · © 2026</footer>
+</main>
 
-  <script>
-    const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "hulztoko_apipush_v2";
-    const GH_META_KEY = "hulztoko_gh_meta";
-    const FAKE_NAMES = ["Rizky Pratama", "Dimas Arya", "Fajar Nugroho", "Alya Putri", "Bagas Saputra", "Nabila Sari"];
+<nav id="nav"></nav>
+<div class="overlay" id="buy" hidden><div class="sheet" id="buySheet"></div></div>
+<div class="overlay" id="admin" hidden><div class="sheet" id="adminSheet"></div></div>
+<div id="toast" hidden></div>
+<audio id="audio" preload="none"></audio>
 
-    const STORE_CONFIG = {
-      bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
-      bgVideoUrl: "",
-      tutorialVideoUrl: "",
-      bannerTitle: "HULZ STORE",
-      bannerSub: "Pilih blok kategori di bawah untuk melihat produk. Pembayaran QRIS wajib sesuai 3 digit kode unik.",
-      qrisUrl: "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=CONTOH-QRIS-HULZ-STORE",
-      fakePopupEnabled: true,
-      whyPoints: [
-        { title: "Respon Cepat", desc: "Alur jelas & link langsung tersedia." },
-        { title: "File Terkurasi", desc: "Dicek sebelum masuk katalog." },
-        { title: "Kode Unik QRIS", desc: "Verifikasi nominal lebih rapi." },
-        { title: "Update Berkala", desc: "Penyesuaian rutin sesuai kebutuhan." }
-      ],
-      categories: [
-        { id: "cat1", icon: "📁", tag: "OFFICIAL", name: "File VIP", sub: "Paket file siap pakai & update cepat" },
-        { id: "cat2", icon: "⚙️", tag: "PRO", name: "Config", sub: "Optimasi performa & stabilitas" },
-        { id: "cat3", icon: "🎨", tag: "DESIGN", name: "Desain", sub: "Banner, logo & aset visual" },
-        { id: "cat4", icon: "⚡", tag: "FAST", name: "Jasa", sub: "Layanan digital & setup langsung" }
-      ],
-      products: [
-        { id: 1, catId: "cat1", name: "File Pack Basic", desc: "Akses cepat & ringan", price: 15000, fomo: "🔥 9 orang cek paket ini barusan", link: "https://www.mediafire.com/" },
-        { id: 2, catId: "cat2", name: "Config Pro V1", desc: "Stabil untuk harian", price: 25000, fomo: "⚡ Batch hari ini hampir penuh", link: "https://drive.google.com/" },
-        { id: 3, catId: "cat3", name: "Banner Minimalis", desc: "Resolusi HD siap upload", price: 20000, fomo: "🎨 Sisa 2 slot antrean desain", link: "https://drive.google.com/" },
-        { id: 4, catId: "cat4", name: "Jasa Setup Cepat", desc: "Pengerjaan prioritas", price: 35000, fomo: "⏳ Prioritas terbatas hari ini", link: "https://www.mediafire.com/" }
-      ],
-      testimonials: [
-        { id: 1, type: "image", name: "Nabila Sari", url: "https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=600&auto=format&fit=crop", note: "Bukti transfer & hasil rapi" }
-      ],
-      musicList: []
-    };
+<script>
+"use strict";
+/* Data toko disimpan di data.json. File index.html ini TIDAK pernah ditulis ulang oleh panel admin. */
+const DEFAULTS = {
+  title: "HULZ STORE",
+  sub: "Desain, layanan digital, dan file pilihan — dikurasi dengan rapi untukmu.",
+  logo: "", bgImage: "", bgVideo: "", tutorial: "", qris: "", whatsapp: "",
+  why: [
+    { title: "Respon Cepat", desc: "Alur pemesanan yang jelas." },
+    { title: "Terkurasi", desc: "Dicek sebelum masuk katalog." },
+    { title: "QRIS Rapi", desc: "Kode unik memudahkan verifikasi." },
+    { title: "Update Berkala", desc: "Katalog diperbarui rutin." }
+  ],
+  categories: [
+    { id: "cat1", icon: "📁", name: "File VIP", sub: "Paket file siap pakai", image: "" },
+    { id: "cat2", icon: "⚙️", name: "Config", sub: "Performa & stabilitas", image: "" },
+    { id: "cat3", icon: "🎨", name: "Desain", sub: "Banner, logo & aset visual", image: "" },
+    { id: "cat4", icon: "⚡", name: "Jasa", sub: "Layanan digital & setup", image: "" }
+  ],
+  products: [], testimonials: [], music: []
+};
+const TINTS = ["#4a3a22,#141829", "#1f3350,#12101f", "#432546,#131527", "#1d413d,#101624"];
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const clone = o => JSON.parse(JSON.stringify(o));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const previews = {}; // file yang baru diupload, sebelum GitHub Pages selesai update
+const src = u => previews[u] || (/^(javascript|data|vbscript):/i.test(String(u || "").trim()) ? "" : String(u || "").trim());
+const bg = u => `url("${src(u).replace(/["\\\n]/g, encodeURIComponent)}")`;
+const art = (i, image) => image ? `style="background-image:${esc(bg(image))}"` : `style="background:linear-gradient(145deg,${TINTS[i % TINTS.length]})"`;
 
-    sessionStorage.removeItem("hulztoko_gh_pat");
-    let state = structuredClone(STORE_CONFIG);
-    let isAdmin = false, activeCatId = null, searchQuery = "", currentDeliveryLink = "";
-    let ghSessionToken = "";
+function normalize(d) {
+  const s = Object.assign(clone(DEFAULTS), d && typeof d === "object" ? d : {});
+  ["why", "categories", "products", "testimonials", "music"].forEach(k => { if (!Array.isArray(s[k])) s[k] = clone(DEFAULTS[k]); });
+  return s;
+}
+let state = normalize();
+let activeCat = null;
 
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) { try { state = { ...structuredClone(STORE_CONFIG), ...JSON.parse(saved) }; } catch (e) {} }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+/* ---------- Tampilan ---------- */
+const observer = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); observer.unobserve(e.target); }
+}), { threshold: .08 }) : null;
+function reveal() {
+  document.querySelectorAll(".reveal:not(.in)").forEach(el => observer ? observer.observe(el) : el.classList.add("in"));
+}
+function setVideo(el, url, autoplay) {
+  const u = src(url);
+  el.hidden = !u;
+  if (el.getAttribute("data-src") === u) return;
+  el.setAttribute("data-src", u);
+  if (u) { el.src = u; if (autoplay) el.play().catch(() => {}); } else el.removeAttribute("src");
+}
+function productHTML(p, i) {
+  const ci = Math.max(0, state.categories.findIndex(c => c.id === p.catId));
+  const cat = state.categories[ci] || {};
+  return `<article class="card product reveal" style="--d:${(i % 4) * .09}s">
+    <div class="thumb" ${art(ci, p.image)}>${p.image ? "" : esc(cat.icon)}</div>
+    <div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price">${rp(p.price)}</div>${p.label ? `<span class="tag">${esc(p.label)}</span>` : ""}</div>
+    <button class="btn gold sm" data-buy="${esc(p.id)}">Beli</button></article>`;
+}
+function render() {
+  document.title = state.title + " — Official Storefront";
+  $("title").textContent = state.title;
+  $("subtitle").textContent = state.sub;
+  $("logo").style.backgroundImage = state.logo ? bg(state.logo) : "";
+  $("logo").textContent = state.logo ? "" : "H";
+  $("bgImage").hidden = !state.bgImage || !!state.bgVideo;
+  $("bgImage").style.backgroundImage = state.bgImage ? bg(state.bgImage) : "";
+  setVideo($("bgVideo"), state.bgVideo, true);
+  setVideo($("tutorialVideo"), state.tutorial, false);
+  $("musicBar").hidden = $("musicBtn").hidden = !state.music.length;
+  $("catCount").textContent = state.categories.length + " kategori";
+  $("why").innerHTML = state.why.map((w, i) => `<div class="card reveal" style="--d:${(i % 2) * .12}s"><strong>${esc(w.title)}</strong><span>${esc(w.desc)}</span></div>`).join("");
+  renderCatalog();
+  $("testiSection").hidden = !state.testimonials.length;
+  $("testiCount").textContent = state.testimonials.length + " ulasan";
+  $("testis").innerHTML = state.testimonials.map((t, i) => `<figure class="card reveal" style="--d:${(i % 2) * .12}s">${t.type === "video"
+    ? `<video src="${esc(src(t.url))}" controls playsinline preload="metadata"></video>`
+    : `<img src="${esc(src(t.url))}" alt="${esc(t.name)}" loading="lazy">`}<figcaption><b>${esc(t.name)}</b>${esc(t.note)}</figcaption></figure>`).join("");
+  reveal();
+}
+function renderCatalog() {
+  const q = $("search").value.trim().toLowerCase();
+  const found = q ? state.products.filter(p => (p.name + " " + p.desc).toLowerCase().includes(q)) : [];
+  $("searchResult").innerHTML = found.map(productHTML).join("");
+  $("cats").innerHTML = state.categories.map((c, i) => {
+    if (q && !c.name.toLowerCase().includes(q)) return "";
+    return `<button class="card tile reveal" style="--d:${(i % 2) * .12}s" data-cat="${esc(c.id)}">
+      <div class="cover ${c.image ? "" : "art"}" ${art(i, c.image)}>${c.image ? "" : esc(c.icon)}</div>
+      <div class="tile-body"><strong>${esc(c.name)}</strong><small>${esc(c.sub)}<br>${state.products.filter(p => p.catId === c.id).length} produk</small></div></button>`;
+  }).join("");
+  const cat = state.categories.find(c => c.id === activeCat);
+  if (!cat) activeCat = null;
+  $("home").hidden = !!cat;
+  $("category").hidden = !cat;
+  if (cat) {
+    const items = state.products.filter(p => p.catId === cat.id);
+    $("catTitle").textContent = cat.name;
+    $("itemCount").textContent = items.length + " item";
+    $("products").innerHTML = items.map(productHTML).join("") || `<p class="note">Belum ada produk di kategori ini.</p>`;
+  }
+  $("nav").innerHTML = `<button data-cat="" class="${cat ? "" : "on"}"><span>⌂</span>Home</button>` +
+    state.categories.map(c => `<button data-cat="${esc(c.id)}" class="${activeCat === c.id ? "on" : ""}"><span>${esc(c.icon)}</span>${esc(c.name)}</button>`).join("");
+  reveal();
+}
+function openCat(id) { activeCat = id || null; renderCatalog(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-    function getGhMeta() {
-      const defaults = { owner: "monasj56-hue", repo: "Hulztoko", branch: "main" };
-      try { return { ...defaults, ...JSON.parse(localStorage.getItem(GH_META_KEY) || "{}") }; } catch (e) { return defaults; }
-    }
+let toastTimer;
+function toast(msg, sticky) {
+  $("toast").textContent = msg; $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  if (!sticky) toastTimer = setTimeout(() => $("toast").hidden = true, 3800);
+}
 
-    function logoutAdmin() {
-      isAdmin = false;
-      ghSessionToken = "";
-      sessionStorage.removeItem("hulztoko_gh_pat");
-      const tokEl = document.getElementById("ghToken");
-      if (tokEl) tokEl.value = "";
-      const modal = document.getElementById("adminModal");
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      renderAll();
-    }
+/* ---------- Pembelian ---------- */
+function openBuy(id) {
+  const p = state.products.find(x => String(x.id) === id); if (!p) return;
+  const code = 100 + Math.floor(Math.random() * 900);
+  const total = Number(p.price) + code;
+  $("buySheet").innerHTML = `<h3>${esc(p.name)}</h3>
+    <div class="amount"><small>TRANSFER TEPAT SEJUMLAH</small><b>${rp(total)}</b><small>${rp(p.price)} + kode unik ${code}</small></div>
+    <div class="qris">${state.qris ? `<img src="${esc(src(state.qris))}" alt="QRIS">` : "QRIS belum dipasang. Jangan transfer dulu."}</div>
+    <div id="after">${state.qris ? `<button class="btn gold full" id="paid">Saya Sudah Transfer</button>` : ""}</div>
+    <button class="btn full" id="closeBuy">Tutup</button>`;
+  $("buy").hidden = false;
+  $("closeBuy").onclick = () => $("buy").hidden = true;
+  if ($("paid")) $("paid").onclick = () => {
+    const link = src(p.link);
+    const wa = String(state.whatsapp).replace(/\D/g, "").replace(/^0/, "62");
+    const text = encodeURIComponent(`Halo, saya sudah bayar ${p.name} sebesar ${rp(total)}. Berikut buktinya.`);
+    $("after").innerHTML = link ? `<a class="btn gold full" href="${esc(link)}" target="_blank" rel="noopener">⬇ Buka Link Download</a>`
+      : wa ? `<a class="btn gold full" href="https://wa.me/${wa}?text=${text}" target="_blank" rel="noopener">Kirim Bukti via WhatsApp</a>`
+      : `<p class="note">Kirim bukti pembayaran ke admin HULZ STORE.</p>`;
+  };
+}
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("is-visible"); });
-    }, { threshold: 0.12 });
-    function observeReveals() {
-      document.querySelectorAll(".reveal").forEach(el => {
-        revealObserver.observe(el);
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add("is-visible");
-      });
-    }
+/* ---------- Musik (ganti tiap 20 detik) ---------- */
+const audio = $("audio");
+let track = 0, left = 20, ticker;
+function playTrack(restart) {
+  const m = state.music[track % state.music.length]; if (!m) return;
+  if (restart) { audio.src = src(m.url); left = 20; }
+  audio.play().then(() => {
+    $("musicBtn").classList.add("on"); $("musicName").textContent = "♫ " + m.name; $("musicTime").textContent = left + "s";
+    clearInterval(ticker);
+    ticker = setInterval(() => {
+      if (--left <= 0) { track = (track + 1) % state.music.length; playTrack(true); }
+      else $("musicTime").textContent = left + "s";
+    }, 1000);
+  }).catch(() => toast("Lagu tidak bisa diputar. Cek URL MP3-nya."));
+}
+function stopMusic() { audio.pause(); clearInterval(ticker); $("musicBtn").classList.remove("on"); $("musicName").textContent = "Musik dijeda"; }
+audio.onended = () => { audio.currentTime = 0; audio.play().catch(() => {}); };
+$("musicBtn").onclick = () => audio.paused ? playTrack(!audio.getAttribute("src")) : stopMusic();
 
-    let tapCount = 0, tapTimer = null;
-    function triggerSecretAdmin() {
-      if (!isAdmin && prompt("PIN Admin:") !== ADMIN_PIN) return alert("PIN salah!");
-      isAdmin = true;
-      renderAll();
-      const modal = document.getElementById("adminModal");
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-    document.getElementById("secretBrand").addEventListener("click", () => {
-      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
-      if (tapCount >= 5) { tapCount = 0; triggerSecretAdmin(); }
-    });
+/* ---------- GitHub API ---------- */
+const META_KEY = "hulztoko_gh_meta", TOKEN_KEY = "hulz_token";
+let token = "", meta = Object.assign({ owner: "monasj56-hue", repo: "Hulztoko", branch: "main" }, (() => { try { return JSON.parse(store.get(META_KEY)) || {}; } catch { return {}; } })());
+function gh(path, options = {}) {
+  const url = `https://api.github.com/repos/${encodeURIComponent(meta.owner)}/${encodeURIComponent(meta.repo)}${path}`;
+  return fetch(url, Object.assign({ cache: "no-store" }, options, { headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" } }));
+}
+async function ghError(res) {
+  const j = await res.json().catch(() => ({}));
+  const hint = res.status === 401 ? "Token salah atau kedaluwarsa." : res.status === 403 ? "Token tidak punya izin Contents: Read and write." : res.status === 404 ? "Owner/repo/branch salah, atau token tidak diberi akses repo ini." : j.message || "";
+  return new Error(`GitHub ${res.status}. ${hint}`);
+}
+const toB64 = str => { let b = ""; new TextEncoder().encode(str).forEach(x => b += String.fromCharCode(x)); return btoa(b); };
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+async function readRemote() {
+  const res = await gh(`/contents/data.json?ref=${encodeURIComponent(meta.branch)}`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw await ghError(res);
+  const file = await res.json();
+  return { sha: file.sha, data: JSON.parse(fromB64(file.content)) };
+}
+async function putFile(path, content, message, sha) {
+  const res = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message, content, branch: meta.branch, sha }) });
+  if (!res.ok) throw await ghError(res);
+  return res.json();
+}
 
-    function showFakeBuyerToast() {
-      if (!state.fakePopupEnabled || !state.products.length) return;
-      const name = FAKE_NAMES[Math.floor(Math.random() * FAKE_NAMES.length)];
-      const prod = state.products[Math.floor(Math.random() * state.products.length)];
-      document.getElementById("toastAvatar").textContent = name[0];
-      document.getElementById("toastText").innerHTML = `<strong>${name}</strong> membeli <strong>${prod.name}</strong>`;
-      document.getElementById("toastTime").textContent = `✓ Terverifikasi • ${Math.floor(1 + Math.random() * 12)}m lalu`;
-      const t = document.getElementById("fakeToast");
-      t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3800);
-    }
-    setTimeout(showFakeBuyerToast, 3500);
-    setInterval(showFakeBuyerToast, 13000);
+/* ---------- Panel Admin ---------- */
+let dataSha, busy = false, editing = null;
 
-    const bgAudio = document.getElementById("bgAudio");
-    let musicIndex = 0, musicPlaying = false, countdown = 20, musicInterval = null;
-    function startMusicEngine() {
-      if (!state.musicList.length) { document.getElementById("musicStatus").textContent = "Belum ada musik"; document.getElementById("musicTimer").textContent = "--"; return; }
-      playCurrentTrack(); clearInterval(musicInterval); countdown = 20;
-      musicInterval = setInterval(() => {
-        if (!musicPlaying || !state.musicList.length) return;
-        countdown--; document.getElementById("musicTimer").textContent = countdown + "s";
-        if (countdown <= 0) { musicIndex = (musicIndex + 1) % state.musicList.length; playCurrentTrack(); countdown = 20; }
-      }, 1000);
-    }
-    function playCurrentTrack() {
-      const t = state.musicList[musicIndex]; if (!t) return;
-      bgAudio.src = t.url;
-      bgAudio.play().then(() => { musicPlaying = true; document.getElementById("musicStatus").textContent = "Playing: " + t.name; document.getElementById("btnMusicToggle").classList.add("active"); }).catch(() => {});
-    }
-    document.body.addEventListener("pointerdown", () => { if (!musicPlaying && state.musicList.length) startMusicEngine(); }, { once: true });
-    document.getElementById("btnMusicToggle").addEventListener("click", () => {
-      if (!state.musicList.length) return alert("Belum ada musik.");
-      if (musicPlaying) { bgAudio.pause(); musicPlaying = false; document.getElementById("btnMusicToggle").classList.remove("active"); document.getElementById("musicStatus").textContent = "Musik Dijeda"; }
-      else startMusicEngine();
-    });
+/* Satu-satunya jalan menyimpan: ubah salinan data, kirim ke GitHub, baru tampilkan. */
+async function commit(change, okMsg) {
+  if (busy) return toast("Tunggu, masih menyimpan…");
+  busy = true; toast("Menyimpan ke GitHub…", true);
+  try {
+    const next = clone(state);
+    change(next);
+    const out = await putFile("data.json", toB64(JSON.stringify(next, null, 2)), "Update toko dari panel admin", dataSha);
+    dataSha = out.content.sha;
+    state = next; editing = null;
+    render(); renderAdmin();
+    toast(okMsg || "Tersimpan. Web publik update sekitar 1–2 menit.");
+  } catch (e) {
+    toast(/GitHub (409|422)/.test(e.message) ? "Data berubah dari perangkat lain. Tutup panel lalu masuk lagi." : "Gagal: " + e.message);
+  } finally { busy = false; }
+}
 
-    function formatRp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
+async function shrink(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, "image/webp", .86));
+  return blob && blob.size < file.size ? blob : file;
+}
+async function upload(file, inputId, keepOriginal) {
+  if (busy) return toast("Tunggu, masih menyimpan…");
+  busy = true; toast("Mengupload " + file.name + "…", true);
+  try {
+    const blob = keepOriginal ? file : await shrink(file); // QRIS tidak dikompres
+    if (blob.size > 20 * 1024 * 1024) throw new Error("File lebih dari 20 MB.");
+    const ext = blob === file ? (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") : blob.type.split("/")[1];
+    const path = `assets/${Date.now()}.${ext}`;
+    const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
+    await putFile(path, b64, "Upload " + path);
+    previews[path] = URL.createObjectURL(blob);
+    $(inputId).value = path;
+    toast("Upload selesai. Sekarang ketuk tombol Simpan di bawahnya.");
+  } catch (e) { toast("Upload gagal: " + e.message); }
+  finally { busy = false; }
+}
 
-    function renderAll() {
-      const vid = document.getElementById("bgVideo");
-      if (state.bgVideoUrl) { vid.src = state.bgVideoUrl; vid.style.display = "block"; vid.play().catch(() => {}); } else { vid.style.display = "none"; }
-      const tv = document.getElementById("tutorialVideo");
-      if (state.tutorialVideoUrl) { tv.src = state.tutorialVideoUrl; tv.style.display = "block"; } else { tv.style.display = "none"; }
-      document.getElementById("bannerImg").src = state.bannerUrl;
-      document.getElementById("bannerTitle").textContent = state.bannerTitle;
-      document.getElementById("bannerSub").textContent = state.bannerSub;
-      document.getElementById("blockCountLabel").textContent = state.categories.length + " blok";
+const input = (id, label, value = "", type = "text") => `<label for="${id}">${label}</label><input class="field" id="${id}" type="${type}" value="${esc(value)}" autocomplete="off">`;
+const media = (id, label, value, accept) => `<label for="${id}">${label}</label><div class="upload"><input class="field" id="${id}" value="${esc(value)}" placeholder="URL atau upload"><label class="btn">Upload<input type="file" hidden accept="${accept}" data-up="${id}"></label></div>`;
+const rows = (key, label, canEdit) => state[key].map((x, i) => `<div class="row"><span>${esc(label(x))}</span><div>${canEdit ? `<button class="btn sm" data-edit="${key}:${i}">Edit</button>` : ""}<button class="btn sm red" data-del="${key}:${i}">Hapus</button></div></div>`).join("");
+const item = key => editing && editing.key === key ? state[key][editing.i] : {};
+const section = (key, title, body) => `<details data-key="${key}"><summary>${title}</summary>${body}</details>`;
 
-      const why = document.getElementById("whyList"); why.innerHTML = "";
-      (state.whyPoints || []).forEach(w => { why.innerHTML += `<div class="why-item"><strong>${w.title}</strong><span>${w.desc}</span></div>`; });
+function renderLogin() {
+  $("adminSheet").innerHTML = `<h3>Masuk Admin</h3><p class="note">Token hanya dikirim ke api.github.com.</p>
+    ${input("ghOwner", "GitHub Owner", meta.owner)}${input("ghRepo", "Repo", meta.repo)}${input("ghBranch", "Branch", meta.branch)}
+    ${input("ghToken", "Fine-grained PAT", "", "password")}
+    <label><input type="checkbox" id="remember"> Ingat token di HP ini (hanya HP pribadi)</label>
+    <button class="btn gold full" data-act="login">Masuk</button><button class="btn full" data-act="close">Batal</button>`;
+}
+function renderAdmin() {
+  const open = [...document.querySelectorAll("#adminSheet details[open]")].map(d => d.dataset.key);
+  const p = item("products"), c = item("categories");
+  $("adminSheet").innerHTML = `<h3>Panel Admin</h3><p class="note">Setiap tombol Simpan langsung terkirim ke GitHub.</p>` +
+    section("look", "Tampilan & pembayaran",
+      input("fTitle", "Judul", state.title) + input("fSub", "Deskripsi", state.sub) +
+      media("fLogo", "Logo", state.logo, "image/*") + media("fBgImage", "Background gambar", state.bgImage, "image/*") +
+      media("fBgVideo", "Background video (.mp4)", state.bgVideo, "video/mp4") + media("fTutorial", "Video tutorial bayar", state.tutorial, "video/mp4") +
+      media("fQris", "Foto QRIS", state.qris, "image/*") + input("fWa", "Nomor WhatsApp (08…)", state.whatsapp, "tel") +
+      `<button class="btn gold full" data-act="look">Simpan Tampilan</button>`) +
+    section("products", "Produk",
+      rows("products", x => x.name + " · " + rp(x.price), true) +
+      `<label>Kategori</label><select class="field" id="pCat">${state.categories.map(x => `<option value="${esc(x.id)}" ${x.id === p.catId ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` +
+      input("pName", "Nama", p.name) + input("pDesc", "Deskripsi", p.desc) + input("pPrice", "Harga", p.price, "number") +
+      input("pLabel", "Label promo (opsional, isi sesuai kenyataan)", p.label) + media("pImage", "Foto produk", p.image, "image/*") +
+      input("pLink", "Link download (HANYA untuk gratisan, terlihat publik)", p.link) +
+      `<button class="btn gold full" data-act="product">${p.name ? "Simpan Perubahan" : "Tambah Produk"}</button>`) +
+    section("categories", "Kategori",
+      rows("categories", x => x.icon + " " + x.name, true) +
+      input("cIcon", "Ikon (emoji)", c.icon) + input("cName", "Nama", c.name) + input("cSub", "Keterangan", c.sub) + media("cImage", "Foto sampul", c.image, "image/*") +
+      `<button class="btn gold full" data-act="category">${c.name ? "Simpan Perubahan" : "Tambah Kategori"}</button>`) +
+    section("testimonials", "Testimoni asli pembeli",
+      rows("testimonials", x => x.name) + `<label>Tipe</label><select class="field" id="tType"><option value="image">Foto</option><option value="video">Video</option></select>` +
+      input("tName", "Nama pembeli") + input("tNote", "Ulasan") + media("tUrl", "Foto / video", "", "image/*,video/mp4") +
+      `<button class="btn gold full" data-act="testi">Tambah Testimoni</button>`) +
+    section("music", "Musik",
+      rows("music", x => x.name) + input("mName", "Nama lagu") + media("mUrl", "File MP3", "", "audio/mpeg,.mp3") +
+      `<button class="btn gold full" data-act="music">Tambah Musik</button>`) +
+    `<button class="btn full" data-act="close">Tutup Panel</button><button class="btn red full" data-act="logout">Logout & Hapus Token</button>`;
+  document.querySelectorAll("#adminSheet details").forEach(d => d.open = open.includes(d.dataset.key) || (editing && editing.key === d.dataset.key));
+}
 
-      const grid = document.getElementById("blocksGrid"); grid.innerHTML = "";
-      const q = searchQuery.toLowerCase();
-      state.categories.filter(c => !q || c.name.toLowerCase().includes(q) || state.products.some(p => p.catId === c.id && p.name.toLowerCase().includes(q))).forEach(cat => {
-        const count = state.products.filter(p => p.catId === cat.id).length;
-        const el = document.createElement("div"); el.className = "cat-tile reveal";
-        el.innerHTML = `<div class="cat-top"><div class="cat-icon">${cat.icon}</div><span class="pill-mini">${cat.tag}</span></div><div><div class="cat-name">${cat.name}</div><div class="cat-sub">${cat.sub} • ${count} produk</div></div>`;
-        el.onclick = () => openCategory(cat.id); grid.appendChild(el);
-      });
-
-      const tBox = document.getElementById("testiScroll"); tBox.innerHTML = "";
-      const tList = state.testimonials || [];
-      document.getElementById("testiCountLabel").textContent = tList.length + " item";
-      tList.forEach(item => {
-        const media = item.type === "video" ? `<video class="testi-media" src="${item.url}" controls muted playsinline></video>` : `<img class="testi-media" src="${item.url}" alt="${item.name}" loading="lazy" />`;
-        tBox.innerHTML += `<div class="testi-card reveal">${media}<div class="testi-body"><div style="font-size:0.76rem;font-weight:700;">${item.name}</div><div style="font-size:0.7rem;color:var(--text-muted);">${item.note}</div>${isAdmin ? `<button class="btn-del" onclick="deleteTesti(${item.id})">Hapus</button>` : ""}</div></div>`;
-      });
-
-      const nav = document.getElementById("bottomNav");
-      nav.innerHTML = `<button class="nav-item ${!activeCatId ? "active" : ""}" onclick="goHome()"><span>🏠</span>Home</button>`;
-      state.categories.forEach(cat => { nav.innerHTML += `<button class="nav-item ${activeCatId === cat.id ? "active" : ""}" onclick="openCategory('${cat.id}')"><span>${cat.icon}</span>${cat.name}</button>`; });
-
-      if (activeCatId) renderProducts(activeCatId);
-      if (isAdmin) renderAdminControls();
-      observeReveals();
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderAll(); });
-    function goHome() { activeCatId = null; document.getElementById("homeView").style.display = "block"; document.getElementById("categoryView").style.display = "none"; renderAll(); }
-    function openCategory(catId) { activeCatId = catId; document.getElementById("homeView").style.display = "none"; document.getElementById("categoryView").style.display = "block"; const cat = state.categories.find(c => c.id === catId); document.getElementById("currentCatTitle").textContent = (cat ? cat.name : "PRODUK").toUpperCase(); renderProducts(catId); renderAll(); }
-
-    function renderProducts(catId) {
-      const list = document.getElementById("productList");
-      const items = state.products.filter(p => p.catId === catId);
-      document.getElementById("currentCatCount").textContent = items.length + " item"; list.innerHTML = "";
-      items.forEach(prod => {
-        list.innerHTML += `<div class="product-wrap reveal"><div class="product-card"><div><h4>${prod.name}</h4><p style="font-size:0.75rem;color:var(--text-muted);">${prod.desc}</p><div class="price">${formatRp(prod.price)}</div>${isAdmin ? `<button class="btn-del" onclick="deleteProduct(${prod.id})">Hapus</button>` : ""}</div><button class="btn-buy" onclick="openQris(${prod.id})">Beli</button></div><div class="fomo-bar">${prod.fomo || "🔥 Slot promo terbatas"}</div></div>`;
-      });
-    }
-
-    document.getElementById("btnBack").onclick = goHome;
-
-    function openQris(prodId) {
-      const prod = state.products.find(p => p.id === prodId); if (!prod) return;
-      const code = Math.floor(100 + Math.random() * 899);
-      currentDeliveryLink = (prod.link || "").trim();
-      document.getElementById("qrisProductName").textContent = prod.name;
-      document.getElementById("qrisBase").textContent = formatRp(prod.price);
-      document.getElementById("qrisCode").textContent = code;
-      document.getElementById("qrisTotalAmount").textContent = formatRp(Number(prod.price) + code);
-      document.getElementById("qrisImageDisplay").src = state.qrisUrl;
-      document.getElementById("qrisStepPay").style.display = "block";
-      document.getElementById("qrisStepDone").style.display = "none";
-      document.getElementById("qrisModal").classList.add("open");
-    }
-
-    document.getElementById("btnConfirmPaid").onclick = () => {
-      document.getElementById("qrisStepPay").style.display = "none";
-      document.getElementById("qrisStepDone").style.display = "block";
-      document.getElementById("deliveryLinkBtn").href = currentDeliveryLink || "#";
-    };
-    document.getElementById("btnCopyDelivery").onclick = () => { navigator.clipboard?.writeText(currentDeliveryLink); alert("Link disalin!"); };
-    document.getElementById("btnCloseQris").onclick = () => document.getElementById("qrisModal").classList.remove("open");
-    document.getElementById("btnCloseAdmin").onclick = logoutAdmin;
-
-    function renderAdminControls() {
-      const gh = getGhMeta();
-      document.getElementById("ghOwner").value = gh.owner;
-      document.getElementById("ghRepo").value = gh.repo;
-      document.getElementById("ghBranch").value = gh.branch;
-      document.getElementById("ghToken").value = ghSessionToken;
-      document.getElementById("adminBannerUrl").value = state.bannerUrl;
-      document.getElementById("adminBgVideoUrl").value = state.bgVideoUrl || "";
-      document.getElementById("adminTutorialVideoUrl").value = state.tutorialVideoUrl || "";
-      document.getElementById("adminBannerTitle").value = state.bannerTitle;
-      document.getElementById("adminBannerSub").value = state.bannerSub;
-      document.getElementById("adminQrisUrl").value = state.qrisUrl;
-      document.getElementById("adminFakePopupToggle").checked = Boolean(state.fakePopupEnabled);
-      const sel = document.getElementById("adminProdCat"); sel.innerHTML = "";
-      state.categories.forEach(c => { sel.innerHTML += `<option value="${c.id}">${c.name}</option>`; });
-      const ml = document.getElementById("adminMusicList"); ml.innerHTML = "";
-      state.musicList.forEach((m, i) => { ml.innerHTML += `<div class="music-item"><span>${m.name}</span><button class="btn-del" style="margin:0;" onclick="deleteMusic(${i})">Hapus</button></div>`; });
-    }
-
-    document.getElementById("btnSaveGhAuth").onclick = () => {
-      const meta = {
-        owner: document.getElementById("ghOwner").value.trim() || "monasj56-hue",
-        repo: document.getElementById("ghRepo").value.trim() || "Hulztoko",
-        branch: document.getElementById("ghBranch").value.trim() || "main"
-      };
-      ghSessionToken = document.getElementById("ghToken").value.trim();
-      localStorage.setItem(GH_META_KEY, JSON.stringify(meta));
-      sessionStorage.setItem("hulztoko_gh_pat", ghSessionToken);
-      alert("Koneksi GitHub API tersimpan untuk sesi ini.");
-    };
-
-    document.getElementById("btnSaveBanner").onclick = () => {
-      state.bannerUrl = document.getElementById("adminBannerUrl").value.trim() || state.bannerUrl;
-      state.bgVideoUrl = document.getElementById("adminBgVideoUrl").value.trim();
-      state.tutorialVideoUrl = document.getElementById("adminTutorialVideoUrl").value.trim();
-      state.bannerTitle = document.getElementById("adminBannerTitle").value.trim() || state.bannerTitle;
-      state.bannerSub = document.getElementById("adminBannerSub").value.trim() || state.bannerSub;
-      state.qrisUrl = document.getElementById("adminQrisUrl").value.trim() || state.qrisUrl;
-      state.fakePopupEnabled = document.getElementById("adminFakePopupToggle").checked;
-      saveState(); renderAll(); alert("Draft tersimpan di HP.");
-    };
-
-    document.getElementById("btnAddProduct").onclick = () => {
-      const name = document.getElementById("adminProdName").value.trim();
-      const price = Number(document.getElementById("adminProdPrice").value);
-      if (!name || !price) return alert("Nama & harga wajib diisi!");
-      state.products.push({
-        id: Date.now(),
-        catId: document.getElementById("adminProdCat").value,
-        name,
-        desc: document.getElementById("adminProdDesc").value.trim() || "Produk digital",
-        price,
-        fomo: document.getElementById("adminProdFomo").value.trim() || "🔥 Slot promo terbatas",
-        link: document.getElementById("adminProdLink").value.trim()
-      });
-      saveState(); renderAll(); alert("Produk ditambahkan.");
-    };
-    function deleteProduct(id) { state.products = state.products.filter(p => p.id !== id); saveState(); renderAll(); }
-
-    document.getElementById("btnAddTesti").onclick = () => {
-      const url = document.getElementById("adminTestiUrl").value.trim();
-      if (!url) return alert("URL testimoni wajib diisi!");
-      state.testimonials.unshift({
-        id: Date.now(),
-        type: document.getElementById("adminTestiType").value,
-        name: document.getElementById("adminTestiName").value.trim() || "Pembeli",
-        url,
-        note: document.getElementById("adminTestiNote").value.trim() || "Terverifikasi"
-      });
-      saveState(); renderAll(); alert("Testimoni ditambahkan.");
-    };
-    function deleteTesti(id) { state.testimonials = state.testimonials.filter(t => t.id !== id); saveState(); renderAll(); }
-
-    document.getElementById("btnAddMusic").onclick = () => {
-      const url = document.getElementById("adminMusicUrl").value.trim();
-      if (!url) return alert("URL MP3 wajib diisi!");
-      state.musicList.push({ name: document.getElementById("adminMusicName").value.trim() || "Track", url });
-      saveState(); renderAdminControls(); alert("Musik ditambahkan.");
-    };
-    function deleteMusic(i) { state.musicList.splice(i, 1); saveState(); renderAdminControls(); }
-
-    function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    async function pushIndexHtml(owner, repo, branch, token, fullHtml, sha) {
-      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/index.html`;
-      const headers = { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
-      return fetch(apiUrl, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: "Update storefront via Admin Panel",
-          content: toBase64Utf8(fullHtml),
-          sha,
-          branch
-        })
-      });
-    }
-
-    document.getElementById("btnPublishGitHub").onclick = async () => {
-      const { owner, repo, branch } = getGhMeta();
-      const token = (document.getElementById("ghToken").value || ghSessionToken || "").trim();
-      const statusEl = document.getElementById("ghStatusMsg");
-      if (!token) { statusEl.textContent = "Error: Token kosong. Tempel Fine-grained PAT dulu."; return; }
-      statusEl.textContent = "Mengirim update ke GitHub...";
+async function login(t, remember) {
+  token = t; toast("Menghubungkan ke GitHub…", true);
+  try {
+    const repo = await gh("");
+    if (!repo.ok) throw await ghError(repo);
+    const br = await gh(`/branches/${encodeURIComponent(meta.branch)}`);
+    if (!br.ok) throw await ghError(br);
+    const remote = await readRemote();
+    if (remote) { dataSha = remote.sha; state = normalize(remote.data); }
+    else {
+      dataSha = undefined;
+      // Pertama kali: ambil draft lama di HP ini, tanpa testimoni contoh
       try {
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/index.html`;
-        const headers = { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" };
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
-        if (!getRes.ok) {
-          const errJson = await getRes.json().catch(() => ({}));
-          throw new Error(`Gagal baca file (${getRes.status}) ${errJson.message || ""}`.trim());
-        }
-        let currentFile = await getRes.json();
+        const old = JSON.parse(store.get("hulztoko_apipush_v2"));
+        if (old) state = normalize({
+          title: old.bannerTitle, sub: old.bannerSub, bgVideo: old.bgVideoUrl || "", tutorial: old.tutorialVideoUrl || "",
+          qris: /CONTOH-QRIS/.test(old.qrisUrl) ? "" : old.qrisUrl,
+          categories: old.categories, music: old.musicList,
+          products: (old.products || []).filter(x => x.id > 100).map(x => ({ id: x.id, catId: x.catId, name: x.name, desc: x.desc, price: x.price, link: x.link })),
+          testimonials: (old.testimonials || []).filter(x => x.id > 100)
+        });
+      } catch {}
+    }
+    store.set(META_KEY, JSON.stringify(meta));
+    if (remember) store.set(TOKEN_KEY, token);
+    render(); renderAdmin(); toast("Terhubung.");
+  } catch (e) { token = ""; store.del(TOKEN_KEY); renderLogin(); toast("Gagal masuk: " + e.message); }
+}
+function openAdmin() {
+  $("admin").hidden = false; editing = null;
+  renderLogin();
+  const saved = token || store.get(TOKEN_KEY);
+  if (saved) login(saved, false);
+}
 
-        const scriptEl = document.querySelector("script:last-of-type");
-        const updatedScript = scriptEl.textContent.replace(
-          /const STORE_CONFIG = \{[\s\S]*?\n    \};/,
-          "const STORE_CONFIG = " + JSON.stringify(state, null, 2) + ";"
-        );
-        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(scriptEl.textContent, updatedScript);
+const val = id => $(id).value.trim();
+const upsert = (key, obj) => s => {
+  if (editing && editing.key === key) s[key][editing.i] = Object.assign(s[key][editing.i], obj);
+  else s[key].push(Object.assign({ id: (key === "categories" ? "cat" : "") + Date.now() }, obj));
+};
+const actions = {
+  login() {
+    meta = { owner: val("ghOwner"), repo: val("ghRepo"), branch: val("ghBranch") || "main" };
+    if (!val("ghToken")) return toast("Tempel token dulu.");
+    login(val("ghToken"), $("remember").checked);
+  },
+  close() { $("admin").hidden = true; },
+  logout() { token = ""; store.del(TOKEN_KEY); $("admin").hidden = true; toast("Sudah logout."); },
+  look() {
+    const f = { title: val("fTitle") || "HULZ STORE", sub: val("fSub"), logo: val("fLogo"), bgImage: val("fBgImage"), bgVideo: val("fBgVideo"), tutorial: val("fTutorial"), qris: val("fQris"), whatsapp: val("fWa") };
+    commit(s => Object.assign(s, f));
+  },
+  product() {
+    const o = { catId: val("pCat"), name: val("pName"), desc: val("pDesc"), price: Number(val("pPrice")), label: val("pLabel"), image: val("pImage"), link: val("pLink") };
+    if (!o.name || !(o.price > 0)) return toast("Nama dan harga wajib diisi.");
+    commit(upsert("products", o));
+  },
+  category() {
+    const o = { icon: val("cIcon") || "✦", name: val("cName"), sub: val("cSub"), image: val("cImage") };
+    if (!o.name) return toast("Nama kategori wajib diisi.");
+    commit(upsert("categories", o));
+  },
+  testi() {
+    const o = { id: Date.now(), type: val("tType"), name: val("tName"), note: val("tNote"), url: val("tUrl") };
+    if (!o.name || !o.url) return toast("Nama dan foto/video wajib diisi.");
+    commit(s => s.testimonials.unshift(o));
+  },
+  music() {
+    const o = { name: val("mName") || "Track", url: val("mUrl") };
+    if (!o.url) return toast("Upload atau isi URL MP3.");
+    commit(s => s.music.push(o));
+  }
+};
 
-        let putRes = await pushIndexHtml(owner, repo, branch, token, fullHtml, currentFile.sha);
-        if (putRes.status === 409) {
-          const freshRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
-          if (freshRes.ok) {
-            currentFile = await freshRes.json();
-            putRes = await pushIndexHtml(owner, repo, branch, token, fullHtml, currentFile.sha);
-          }
-        }
-        if (!putRes.ok) {
-          const errJson = await putRes.json().catch(() => ({}));
-          throw new Error(`Push gagal (${putRes.status}) ${errJson.message || ""}`.trim());
-        }
-        statusEl.textContent = "Berhasil! GitHub Pages sedang update.";
-      } catch (err) {
-        statusEl.textContent = "Error: " + err.message;
-      }
-    };
+/* ---------- Event ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-cat],[data-buy],[data-act],[data-edit],[data-del]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.cat !== undefined) openCat(d.cat);
+  else if (d.buy) openBuy(d.buy);
+  else if (d.act) actions[d.act]();
+  else if (d.edit) { const [key, i] = d.edit.split(":"); editing = { key, i: +i }; renderAdmin(); }
+  else if (d.del) {
+    const [key, i] = d.del.split(":");
+    if (key === "categories" && state.products.some(p => p.catId === state.categories[i].id)) return toast("Hapus atau pindahkan produk di kategori ini dulu.");
+    if (confirm("Hapus item ini?")) { editing = null; commit(s => s[key].splice(+i, 1)); }
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.up && t.files[0]) upload(t.files[0], t.dataset.up, t.dataset.up === "fQris");
+});
+$("search").oninput = renderCatalog;
+$("backBtn").onclick = () => openCat(null);
+let taps = 0, tapTimer;
+$("brand").onclick = () => {
+  clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 1800);
+  if (++taps >= 5) { taps = 0; openAdmin(); }
+};
 
-    window.addEventListener("DOMContentLoaded", () => {
-      logoutAdmin();
-    });
-    renderAll();
-  </script>
+/* ---------- Mulai ---------- */
+(async () => {
+  try {
+    const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) { const d = await res.json(); if (!token) state = normalize(d); }
+  } catch {}
+  render();
+})();
+</script>
 </body>
 </html>
-
