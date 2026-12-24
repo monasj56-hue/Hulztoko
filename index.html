@@ -324,7 +324,6 @@ async function readText(img) {
   x.putImageData(d, 0, 0);
   return (await Tesseract.recognize(c, "eng")).data.text;
 }
-const waNumber = () => String(state.whatsapp).replace(/\D/g, "").replace(/^0/, "62");
 function openBuy(id) {
   const p = state.products.find(x => String(x.id) === id); if (!p) return;
   const old = getOrder();
@@ -332,14 +331,13 @@ function openBuy(id) {
     if (old.pid !== id) toast("Selesaikan atau batalkan pesanan ini dulu.");
     return showOrder();
   }
-  if (!state.qris || !waNumber()) return toast("Pembayaran belum siap. Jangan transfer dulu.");
+  if (!state.qris || !src(p.link)) return toast("Pembayaran belum siap. Jangan transfer dulu.");
   const code = 100 + Math.floor(Math.random() * 900);
   saveOrder({ pid: id, ref: "HZ-" + Date.now().toString(36).toUpperCase(), name: p.name, price: Number(p.price), code, total: Number(p.price) + code, at: Date.now(), proof: "" });
   showOrder();
 }
 function showOrder() {
   const o = getOrder(); if (!o) return;
-  const text = encodeURIComponent(`Halo, saya sudah bayar.\nPesanan: ${o.ref}\nProduk: ${o.name}\nNominal: ${rp(o.total)}\nBukti transfer saya lampirkan.`);
   $("buySheet").innerHTML = `<h3>${esc(o.name)}</h3>
     <p class="note">Pesanan ${esc(o.ref)}. Aman pindah ke e-wallet, nominal ini tidak berubah.</p>
     <div class="amount"><small>TRANSFER 1 KALI, TEPAT SEJUMLAH</small><b>${rp(o.total)}</b><small>${rp(o.price)} + kode unik ${o.code}</small><br><button class="btn sm" id="copyTotal">Salin Nominal</button></div>
@@ -347,8 +345,7 @@ function showOrder() {
     <a class="btn full" href="${esc(src(state.qris))}" download="QRIS-HULZ-STORE">⬇ Simpan QRIS ke HP</a>
     <p class="note">Sudah transfer? Jangan transfer lagi. Upload screenshot buktinya di bawah.</p>`}
     ${o.proof ? `<p class="note">Bukti sudah dipilih. Jangan transfer lagi.</p><div class="qris"><img src="${esc(o.proof)}" alt="Bukti transfer"></div>
-      <a class="btn gold full" href="https://wa.me/${waNumber()}?text=${text}" target="_blank" rel="noopener">Kirim ke WhatsApp Admin</a>
-      <p class="note">Di WhatsApp, lampirkan juga screenshot bukti tadi. Kalau cek otomatis gagal, admin akan mengecek manual.</p>` : ""}
+      <p class="note">Belum terbuka? Ganti dengan screenshot "transaksi berhasil" yang jelas dan memuat nominalnya. Kalau tetap gagal, hubungi admin dengan nomor pesanan ${esc(o.ref)}.</p>` : ""}
     <label class="btn ${o.proof ? "" : "gold"} full">${o.proof ? "Ganti Bukti" : "Upload Bukti Transfer"}<input type="file" accept="image/*" id="proof" hidden></label>
     <button class="btn full" id="closeBuy">Tutup (pesanan tetap tersimpan)</button>
     <button class="btn red full" id="cancelBuy">${o.proof ? "Selesai, hapus pesanan ini" : "Batalkan pesanan"}</button>`;
@@ -356,7 +353,7 @@ function showOrder() {
     const link = src((state.products.find(x => String(x.id) === o.pid) || {}).link);
     $("buySheet").innerHTML = `<h3>${esc(o.name)}</h3><p class="note">Pesanan ${esc(o.ref)} · ${rp(o.total)} · Bukti cocok ✓</p>
       ${link ? `<a class="btn gold full" href="${esc(link)}" target="_blank" rel="noopener">⬇ Buka File</a>`
-        : `<a class="btn gold full" href="https://wa.me/${waNumber()}?text=${text}" target="_blank" rel="noopener">Minta File via WhatsApp</a>`}
+        : `<p class="note">Link file belum tersedia. Muat ulang halaman, atau hubungi admin dengan nomor pesanan ${esc(o.ref)}.</p>`}
       <button class="btn full" id="closeBuy">Tutup (bisa dibuka lagi)</button><button class="btn red full" id="cancelBuy">Selesai, hapus pesanan ini</button>`;
   }
   $("buy").hidden = false;
@@ -380,10 +377,10 @@ function showOrder() {
       toast("Mengecek bukti… tunggu sebentar.", true);
       let ok = false;
       try { ok = proofMatches(await readText(img), order.total); }
-      catch { return toast("Cek otomatis gagal. Coba upload lagi atau kirim lewat WhatsApp."); }
+      catch { return toast("Cek otomatis gagal. Periksa internet, lalu upload lagi."); }
       if (getOrder()?.ref !== order.ref) return;
       if (ok) { saveOrder(Object.assign({}, order, { paid: true })); showOrder(); toast("Bukti cocok. File siap dibuka."); }
-      else toast("Nominal atau status berhasil tidak terbaca. Upload screenshot yang jelas, atau kirim ke WhatsApp.");
+      else toast("Nominal atau status berhasil tidak terbaca. Upload screenshot yang lebih jelas.");
     } catch { toast("Foto tidak bisa dibaca. Pilih screenshot lain."); }
   };
 }
@@ -512,7 +509,7 @@ function renderAdmin() {
       input("fTitle", "Judul", state.title) + input("fSub", "Deskripsi", state.sub) +
       media("fLogo", "Logo", state.logo, "image/*") + media("fBgImage", "Background gambar", state.bgImage, "image/*") +
       media("fBgVideo", "Background video (.mp4)", state.bgVideo, "video/mp4") + media("fTutorial", "Video tutorial bayar", state.tutorial, "video/mp4") +
-      media("fQris", "Foto QRIS", state.qris, "image/*") + input("fWa", "Nomor WhatsApp (08…)", state.whatsapp, "tel") +
+      media("fQris", "Foto QRIS", state.qris, "image/*") +
       `<button class="btn gold full" data-act="look">Simpan Tampilan</button>`) +
     section("products", "Produk",
       rows("products", x => x.name + " · " + rp(x.price), true) +
@@ -585,12 +582,12 @@ const actions = {
   close() { $("admin").hidden = true; },
   logout() { token = ""; store.del(TOKEN_KEY); $("admin").hidden = true; toast("Sudah logout."); },
   look() {
-    const f = { title: val("fTitle") || "HULZ STORE", sub: val("fSub"), logo: val("fLogo"), bgImage: val("fBgImage"), bgVideo: val("fBgVideo"), tutorial: val("fTutorial"), qris: val("fQris"), whatsapp: val("fWa") };
+    const f = { title: val("fTitle") || "HULZ STORE", sub: val("fSub"), logo: val("fLogo"), bgImage: val("fBgImage"), bgVideo: val("fBgVideo"), tutorial: val("fTutorial"), qris: val("fQris") };
     commit(s => Object.assign(s, f));
   },
   product() {
     const o = { catId: val("pCat"), name: val("pName"), desc: val("pDesc"), price: Number(val("pPrice")), label: val("pLabel"), image: val("pImage"), link: val("pLink") };
-    if (!o.name || !(o.price > 0)) return toast("Nama dan harga wajib diisi.");
+    if (!o.name || !(o.price > 0) || !o.link) return toast("Nama, harga, dan link file wajib diisi.");
     commit(upsert("products", o));
   },
   category() {
