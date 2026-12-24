@@ -465,6 +465,20 @@
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
       <h3>Panel Admin Rahasia</h3>
+
+      <div class="form-group">
+        <label>Upload Aset Media ke Cloud (Supabase)</label>
+        <select id="adminUploadTarget" style="margin-bottom:6px;">
+          <option value="banner">Banner / Foto Utama</option>
+          <option value="qris">Foto QRIS</option>
+          <option value="video">Video Latar Belakang (.mp4)</option>
+          <option value="music">Musik (.mp3)</option>
+        </select>
+        <input type="file" id="adminMediaFile" accept="image/*,video/mp4,audio/mpeg,audio/mp3" />
+        <button class="btn-light" type="button" id="btnUploadAdminMedia" style="width:100%; margin-top:6px;">☁ Upload & Pakai URL Otomatis</button>
+      </div>
+
+      <div class="divider"></div>
       <div class="form-group"><label>URL Banner / Foto</label><input type="text" id="adminBannerUrl" /></div>
       <div class="form-group"><label>URL Video Latar Belakang (.mp4)</label><input type="text" id="adminBgVideoUrl" /></div>
       <div class="form-group"><label>Judul</label><input type="text" id="adminBannerTitle" /></div>
@@ -491,7 +505,7 @@
 
       <div class="divider"></div>
       <button class="btn-light" style="width:100%;" id="btnCopyFullHtml">📋 Salin index.html Siap Paste ke GitHub</button>
-      <div class="hint-box">Tidak perlu edit JSON lagi. Setelah klik salin, buka <strong>index.html</strong> di repo <strong>hulz-storee</strong>, hapus isinya, paste, lalu commit.</div>
+      <div class="hint-box">Setelah upload media & edit produk, klik salin lalu timpa <strong>index.html</strong> di repo <strong>Hulztoko</strong> agar semua pengunjung melihat hasil yang sama.</div>
       <button class="btn-dark" style="width:100%; margin-top:10px;" id="btnCloseAdmin">Tutup</button>
     </div>
   </div>
@@ -500,8 +514,13 @@
 
   <script>
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "hulz_store_simple_v1";
+    const STORAGE_KEY = "hulztoko_v1_cache";
     const FAKE_NAMES = ["Rizky Pratama", "Dimas Arya", "Fajar Nugroho", "Alya Putri", "Bagas Saputra", "Nabila Sari", "Arif Rahman", "Gilang Ramadhan", "Kevin Wijaya", "Rama Hidayat"];
+
+    // Isi dengan kredensial proyek Supabase milikmu (jangan pakai service_role key)
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY";
+    const SUPABASE_BUCKET = "hulz-assets";
 
     const STORE_CONFIG = {
       bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
@@ -531,6 +550,32 @@
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) { try { state = { ...structuredClone(STORE_CONFIG), ...JSON.parse(saved) }; } catch (e) {} }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    async function uploadMediaViaAdmin(file, folder = "uploads") {
+      if (!file) throw new Error("Pilih file terlebih dahulu.");
+      if (SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_ANON_KEY.includes("YOUR_PUBLISHABLE")) {
+        throw new Error("Isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu di dalam index.html.");
+      }
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+      const path = `${folder}/${safeName}`;
+
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "apikey": SUPABASE_ANON_KEY,
+          "Content-Type": file.type || "application/octet-stream",
+          "x-upsert": "true"
+        },
+        body: file
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Upload gagal (${res.status}): ${errText}`);
+      }
+      return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${path}`;
+    }
 
     let tapCount = 0, tapTimer = null;
     function triggerSecretAdmin() {
@@ -688,6 +733,36 @@
       const ml = document.getElementById("adminMusicList"); ml.innerHTML = "";
       state.musicList.forEach((m, i) => { const r = document.createElement("div"); r.className = "music-item"; r.innerHTML = `<span>${m.name}</span><button class="btn-del" style="margin:0;" onclick="deleteMusic(${i})">Hapus</button>`; ml.appendChild(r); });
     }
+
+    document.getElementById("btnUploadAdminMedia").onclick = async () => {
+      const target = document.getElementById("adminUploadTarget").value;
+      const file = document.getElementById("adminMediaFile").files[0];
+      try {
+        const folder = target === "video" ? "videos" : target === "music" ? "music" : target === "qris" ? "qris" : "images";
+        const publicUrl = await uploadMediaViaAdmin(file, folder);
+
+        if (target === "video") {
+          state.bgVideoUrl = publicUrl;
+          document.getElementById("adminBgVideoUrl").value = publicUrl;
+        } else if (target === "qris") {
+          state.qrisUrl = publicUrl;
+          document.getElementById("adminQrisUrl").value = publicUrl;
+        } else if (target === "music") {
+          const title = document.getElementById("adminMusicName").value.trim() || file.name;
+          state.musicList.push({ name: title, url: publicUrl });
+        } else {
+          state.bannerUrl = publicUrl;
+          document.getElementById("adminBannerUrl").value = publicUrl;
+        }
+
+        saveState();
+        playSFX("success");
+        renderAll();
+        alert("Upload berhasil! URL sudah terpasang.");
+      } catch (err) {
+        alert(err.message);
+      }
+    };
 
     document.getElementById("btnSaveBanner").onclick = () => {
       state.bannerUrl = document.getElementById("adminBannerUrl").value.trim() || state.bannerUrl;
