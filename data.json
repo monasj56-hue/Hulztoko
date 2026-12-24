@@ -120,7 +120,15 @@
       "link": "https://drive.google.com/drive/folders/17YrHxt_VoJDZlQgux5JNFSneXZdih09I"
     }
   ],
-  "testimonials": [],
+  "testimonials": [
+    {
+      "id": 1798154875482,
+      "type": "image",
+      "name": "TESTIMONI DARI BUYER HULZ XITER",
+      "note": "",
+      "url": "assets/1798154867887.webp"
+    }
+  ],
   "music": [
     {
       "name": "1",
