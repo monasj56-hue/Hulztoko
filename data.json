@@ -48,7 +48,18 @@
       "image": "assets/1798148323387.webp"
     }
   ],
-  "products": [],
+  "products": [
+    {
+      "id": "1798154223541",
+      "catId": "cat1",
+      "name": "AIMBOT V1 57%",
+      "desc": "FILE HULZ XITER TERGACORRR SAAT INI 🥰",
+      "price": 10,
+      "label": "7.000",
+      "image": "assets/1798154219844.webp",
+      "link": "https://drive.google.com/drive/folders/14HNTe-Q_3IEJvzYkGqKO0pJOFyHGQVU3"
+    }
+  ],
   "testimonials": [],
   "music": [
     {
