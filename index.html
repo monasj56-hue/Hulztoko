@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HULZ STORE — Official Storefront</title>
   <style>
     :root {
@@ -101,7 +100,7 @@
   </style>
 </head>
 <body>
-  <video id="bgVideo" autoplay muted loop playsinline></video>
+  <video id="bgVideo" autoplay="" muted="" loop="" playsinline="" style="display: none;"></video>
   <div class="bg-grid-overlay"></div>
 
   <div class="topbar">
@@ -113,38 +112,38 @@
   </div>
 
   <main class="wrap">
-    <section class="hero reveal">
-      <div class="avatar-box"><img id="bannerImg" src="" alt="Logo" /></div>
+    <section class="hero reveal is-visible">
+      <div class="avatar-box"><img id="bannerImg" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Logo"></div>
       <div class="status-pill"><span class="status-dot"></span><span>STOREFRONT • OFFICIAL LINKS</span></div>
       <h1 id="bannerTitle">HULZ STORE</h1>
-      <p id="bannerSub"></p>
+      <p id="bannerSub">Pilih blok kategori di bawah untuk melihat produk. Pembayaran QRIS wajib sesuai 3 digit kode unik.</p>
     </section>
 
-    <div class="music-strip reveal">
+    <div class="music-strip reveal is-visible">
       <div class="music-left"><span>🎧</span><span id="musicStatus">Tap layar untuk mulai musik (Ganti tiap 20d)</span></div>
       <strong id="musicTimer" style="color:var(--accent);">20s</strong>
     </div>
 
     <section id="homeView">
-      <div class="section-meta reveal"><span>QUICK ACCESS</span><span id="blockCountLabel">4 blok</span></div>
-      <input type="text" class="search-box reveal" id="searchInput" placeholder="Cari blok atau produk..." />
-      <div class="grid-2" id="blocksGrid"></div>
+      <div class="section-meta reveal is-visible"><span>QUICK ACCESS</span><span id="blockCountLabel">4 blok</span></div>
+      <input type="text" class="search-box reveal is-visible" id="searchInput" placeholder="Cari blok atau produk...">
+      <div class="grid-2" id="blocksGrid"><div class="cat-tile reveal is-visible"><div class="cat-top"><div class="cat-icon">📁</div><span class="pill-mini">OFFICIAL</span></div><div><div class="cat-name">File VIP</div><div class="cat-sub">Paket file siap pakai &amp; update cepat • 1 produk</div></div></div><div class="cat-tile reveal is-visible"><div class="cat-top"><div class="cat-icon">⚙️</div><span class="pill-mini">PRO</span></div><div><div class="cat-name">Config</div><div class="cat-sub">Optimasi performa &amp; stabilitas • 1 produk</div></div></div><div class="cat-tile reveal is-visible"><div class="cat-top"><div class="cat-icon">🎨</div><span class="pill-mini">DESIGN</span></div><div><div class="cat-name">Desain</div><div class="cat-sub">Banner, logo &amp; aset visual • 1 produk</div></div></div><div class="cat-tile reveal is-visible"><div class="cat-top"><div class="cat-icon">⚡</div><span class="pill-mini">FAST</span></div><div><div class="cat-name">Jasa</div><div class="cat-sub">Layanan digital &amp; setup langsung • 1 produk</div></div></div></div>
 
-      <div class="home-block reveal" id="whySection">
+      <div class="home-block reveal is-visible" id="whySection">
         <h3>Kenapa Pilih HULZ STORE?</h3>
         <p class="lead">Akses cepat, file terkurasi, dan alur transaksi langsung.</p>
-        <div class="why-list" id="whyList"></div>
+        <div class="why-list" id="whyList"><div class="why-item"><strong>Respon Cepat</strong><span>Alur jelas &amp; link langsung tersedia.</span></div><div class="why-item"><strong>File Terkurasi</strong><span>Dicek sebelum masuk katalog.</span></div><div class="why-item"><strong>Kode Unik QRIS</strong><span>Verifikasi nominal lebih rapi.</span></div><div class="why-item"><strong>Update Berkala</strong><span>Penyesuaian rutin sesuai kebutuhan.</span></div></div>
       </div>
 
       <div class="home-block reveal" id="tutorialSection">
         <h3>Tata Cara Membayar</h3>
         <p class="lead">Ikuti langkah ini sebelum konfirmasi pembayaran QRIS.</p>
         <div class="tutorial-box">
-          <video id="tutorialVideo" controls muted playsinline preload="metadata" style="display:none;"></video>
+          <video id="tutorialVideo" controls="" muted="" playsinline="" preload="metadata" style="display:none;"></video>
           <div class="tutorial-anim">
             <div class="step-chip"><strong>1. Pilih Item</strong>Klik Beli pada blok.</div>
             <div class="step-chip"><strong>2. Kode Unik</strong>Transfer 3 digit akhir.</div>
-            <div class="step-chip"><strong>3. Ambil File</strong>Konfirmasi & buka link.</div>
+            <div class="step-chip"><strong>3. Ambil File</strong>Konfirmasi &amp; buka link.</div>
           </div>
         </div>
       </div>
@@ -157,18 +156,18 @@
     </section>
 
     <div class="testi-section reveal">
-      <div class="section-meta"><span>TESTIMONI PEMBELI</span><span id="testiCountLabel">0 item</span></div>
-      <div class="testi-scroll" id="testiScroll"></div>
+      <div class="section-meta"><span>TESTIMONI PEMBELI</span><span id="testiCountLabel">1 item</span></div>
+      <div class="testi-scroll" id="testiScroll"><div class="testi-card reveal"><img class="testi-media" src="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="Nabila Sari" loading="lazy"><div class="testi-body"><div style="font-size:0.76rem;font-weight:700;">Nabila Sari</div><div style="font-size:0.7rem;color:var(--text-muted);">Bukti transfer &amp; hasil rapi</div><button class="btn-del" onclick="deleteTesti(1)">Hapus</button></div></div></div>
     </div>
 
     <footer><div><strong>HULZ STORE</strong></div><div>One page. Official access.</div><div>© 2026</div></footer>
   </main>
 
-  <nav class="bottom-nav" id="bottomNav"></nav>
+  <nav class="bottom-nav" id="bottomNav"><button class="nav-item active" onclick="goHome()"><span>🏠</span>Home</button><button class="nav-item " onclick="openCategory('cat1')"><span>📁</span>File VIP</button><button class="nav-item " onclick="openCategory('cat2')"><span>⚙️</span>Config</button><button class="nav-item " onclick="openCategory('cat3')"><span>🎨</span>Desain</button><button class="nav-item " onclick="openCategory('cat4')"><span>⚡</span>Jasa</button></nav>
 
   <div class="fake-buyer-toast" id="fakeToast">
     <div class="toast-avatar" id="toastAvatar">R</div>
-    <div><div class="toast-text" id="toastText"></div><div class="toast-time" id="toastTime"></div></div>
+    <div><div class="toast-text" id="toastText"><strong>Rizky Pratama</strong> membeli <strong>Banner Minimalis</strong></div><div class="toast-time" id="toastTime">✓ Terverifikasi • 5m lalu</div></div>
   </div>
 
   <div class="modal-backdrop" id="qrisModal">
@@ -181,7 +180,7 @@
           <div class="total" id="qrisTotalAmount">Rp 0</div>
           <div style="font-size:0.73rem; color:#bae6fd; margin-top:4px;">Harga: <span id="qrisBase">Rp 0</span> + Kode Unik: <strong id="qrisCode">000</strong></div>
         </div>
-        <div class="qris-box"><img id="qrisImageDisplay" src="" alt="QRIS" /></div>
+        <div class="qris-box"><img id="qrisImageDisplay" src="" alt="QRIS"></div>
         <div class="warning-box"><strong>⚠️ PERINGATAN:</strong> Nominal pembayaran <strong>WAJIB</strong> sesuai sampai 3 digit kode unik.</div>
         <button class="btn-light" style="width:100%;" id="btnConfirmPaid">Saya Sudah Transfer Sesuai Kode</button>
       </div>
@@ -196,55 +195,55 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <div class="modal-backdrop open" id="adminModal" aria-hidden="false">
     <div class="modal">
       <h3>Panel Admin Rahasia (Auto-Push GitHub)</h3>
 
-      <div class="form-group"><label>GitHub Owner</label><input type="text" id="ghOwner" placeholder="monasj56-hue" /></div>
-      <div class="form-group"><label>GitHub Repo</label><input type="text" id="ghRepo" placeholder="Hulztoko" /></div>
-      <div class="form-group"><label>Branch</label><input type="text" id="ghBranch" placeholder="main" /></div>
-      <div class="form-group"><label>Fine-grained PAT (hanya di memori sesi ini)</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" /></div>
+      <div class="form-group"><label>GitHub Owner</label><input type="text" id="ghOwner" placeholder="monasj56-hue"></div>
+      <div class="form-group"><label>GitHub Repo</label><input type="text" id="ghRepo" placeholder="Hulztoko"></div>
+      <div class="form-group"><label>Branch</label><input type="text" id="ghBranch" placeholder="main"></div>
+      <div class="form-group"><label>Fine-grained PAT (hanya di memori sesi ini)</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off"></div>
       <button class="btn-dark" style="width:100%;" id="btnSaveGhAuth">Simpan Koneksi API di Sesi Ini</button>
 
       <div class="divider"></div>
-      <div class="form-group"><label>URL Banner / Logo</label><input type="text" id="adminBannerUrl" /></div>
-      <div class="form-group"><label>URL Video Latar Belakang (.mp4)</label><input type="text" id="adminBgVideoUrl" /></div>
-      <div class="form-group"><label>URL Video Tutorial Bayar (Home)</label><input type="text" id="adminTutorialVideoUrl" /></div>
-      <div class="form-group"><label>Judul</label><input type="text" id="adminBannerTitle" /></div>
-      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminBannerSub" /></div>
-      <div class="form-group"><label>URL Foto QRIS</label><input type="text" id="adminQrisUrl" /></div>
-      <div class="toggle-row"><span>Pop-up Pembeli Palsu</span><input type="checkbox" id="adminFakePopupToggle" style="width:18px; height:18px;" /></div>
+      <div class="form-group"><label>URL Banner / Logo</label><input type="text" id="adminBannerUrl"></div>
+      <div class="form-group"><label>URL Video Latar Belakang (.mp4)</label><input type="text" id="adminBgVideoUrl"></div>
+      <div class="form-group"><label>URL Video Tutorial Bayar (Home)</label><input type="text" id="adminTutorialVideoUrl"></div>
+      <div class="form-group"><label>Judul</label><input type="text" id="adminBannerTitle"></div>
+      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminBannerSub"></div>
+      <div class="form-group"><label>URL Foto QRIS</label><input type="text" id="adminQrisUrl"></div>
+      <div class="toggle-row"><span>Pop-up Pembeli Palsu</span><input type="checkbox" id="adminFakePopupToggle" style="width:18px; height:18px;"></div>
       <button class="btn-dark" style="width:100%;" id="btnSaveBanner">Simpan Draft ke HP</button>
 
       <div class="divider"></div>
       <h4 style="font-size:0.88rem; margin-bottom:8px;">Tambah Produk + FOMO</h4>
-      <div class="form-group"><label>Kategori</label><select id="adminProdCat"></select></div>
-      <div class="form-group"><label>Nama Produk</label><input type="text" id="adminProdName" /></div>
-      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminProdDesc" /></div>
-      <div class="form-group"><label>Harga</label><input type="number" id="adminProdPrice" /></div>
-      <div class="form-group"><label>Caption FOMO</label><input type="text" id="adminProdFomo" /></div>
-      <div class="form-group"><label>Link MediaFire / Google Drive</label><input type="text" id="adminProdLink" /></div>
+      <div class="form-group"><label>Kategori</label><select id="adminProdCat"><option value="cat1">File VIP</option><option value="cat2">Config</option><option value="cat3">Desain</option><option value="cat4">Jasa</option></select></div>
+      <div class="form-group"><label>Nama Produk</label><input type="text" id="adminProdName"></div>
+      <div class="form-group"><label>Deskripsi</label><input type="text" id="adminProdDesc"></div>
+      <div class="form-group"><label>Harga</label><input type="number" id="adminProdPrice"></div>
+      <div class="form-group"><label>Caption FOMO</label><input type="text" id="adminProdFomo"></div>
+      <div class="form-group"><label>Link MediaFire / Google Drive</label><input type="text" id="adminProdLink"></div>
       <button class="btn-dark" style="width:100%;" id="btnAddProduct">+ Tambah Produk</button>
 
       <div class="divider"></div>
       <h4 style="font-size:0.88rem; margin-bottom:8px;">Tambah Testimoni (Foto / Video)</h4>
       <div class="form-group"><label>Tipe</label><select id="adminTestiType"><option value="image">Foto</option><option value="video">Video (.mp4)</option></select></div>
-      <div class="form-group"><label>Nama</label><input type="text" id="adminTestiName" /></div>
-      <div class="form-group"><label>URL Foto / Video</label><input type="text" id="adminTestiUrl" /></div>
-      <div class="form-group"><label>Catatan</label><input type="text" id="adminTestiNote" /></div>
+      <div class="form-group"><label>Nama</label><input type="text" id="adminTestiName"></div>
+      <div class="form-group"><label>URL Foto / Video</label><input type="text" id="adminTestiUrl"></div>
+      <div class="form-group"><label>Catatan</label><input type="text" id="adminTestiNote"></div>
       <button class="btn-dark" style="width:100%;" id="btnAddTesti">+ Tambah Testimoni</button>
 
       <div class="divider"></div>
       <h4 style="font-size:0.88rem; margin-bottom:8px;">Musik (Ganti 20d)</h4>
-      <div class="form-group"><label>Nama Lagu</label><input type="text" id="adminMusicName" /></div>
-      <div class="form-group"><label>URL MP3</label><input type="text" id="adminMusicUrl" /></div>
+      <div class="form-group"><label>Nama Lagu</label><input type="text" id="adminMusicName"></div>
+      <div class="form-group"><label>URL MP3</label><input type="text" id="adminMusicUrl"></div>
       <button class="btn-dark" style="width:100%;" id="btnAddMusic">+ Tambah Musik</button>
       <div id="adminMusicList" style="margin-top:8px;"></div>
 
       <div class="divider"></div>
       <button class="btn-light" style="width:100%;" id="btnPublishGitHub">🚀 Publish ke GitHub (Tanpa Buka Repo)</button>
-      <p id="ghStatusMsg" style="font-size:0.74rem; color:var(--accent); margin-top:8px; text-align:center;"></p>
-      <button class="btn-dark" style="width:100%; margin-top:10px;" id="btnCloseAdmin">Tutup & Logout Admin</button>
+      <p id="ghStatusMsg" style="font-size:0.74rem; color:var(--accent); margin-top:8px; text-align:center;">Mengirim update ke GitHub...</p>
+      <button class="btn-dark" style="width:100%; margin-top:10px;" id="btnCloseAdmin">Tutup &amp; Logout Admin</button>
     </div>
   </div>
 
@@ -257,36 +256,110 @@
     const FAKE_NAMES = ["Rizky Pratama", "Dimas Arya", "Fajar Nugroho", "Alya Putri", "Bagas Saputra", "Nabila Sari"];
 
     const STORE_CONFIG = {
-      bannerUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
-      bgVideoUrl: "",
-      tutorialVideoUrl: "",
-      bannerTitle: "HULZ STORE",
-      bannerSub: "Pilih blok kategori di bawah untuk melihat produk. Pembayaran QRIS wajib sesuai 3 digit kode unik.",
-      qrisUrl: "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=CONTOH-QRIS-HULZ-STORE",
-      fakePopupEnabled: true,
-      whyPoints: [
-        { title: "Respon Cepat", desc: "Alur jelas & link langsung tersedia." },
-        { title: "File Terkurasi", desc: "Dicek sebelum masuk katalog." },
-        { title: "Kode Unik QRIS", desc: "Verifikasi nominal lebih rapi." },
-        { title: "Update Berkala", desc: "Penyesuaian rutin sesuai kebutuhan." }
-      ],
-      categories: [
-        { id: "cat1", icon: "📁", tag: "OFFICIAL", name: "File VIP", sub: "Paket file siap pakai & update cepat" },
-        { id: "cat2", icon: "⚙️", tag: "PRO", name: "Config", sub: "Optimasi performa & stabilitas" },
-        { id: "cat3", icon: "🎨", tag: "DESIGN", name: "Desain", sub: "Banner, logo & aset visual" },
-        { id: "cat4", icon: "⚡", tag: "FAST", name: "Jasa", sub: "Layanan digital & setup langsung" }
-      ],
-      products: [
-        { id: 1, catId: "cat1", name: "File Pack Basic", desc: "Akses cepat & ringan", price: 15000, fomo: "🔥 9 orang cek paket ini barusan", link: "https://www.mediafire.com/" },
-        { id: 2, catId: "cat2", name: "Config Pro V1", desc: "Stabil untuk harian", price: 25000, fomo: "⚡ Batch hari ini hampir penuh", link: "https://drive.google.com/" },
-        { id: 3, catId: "cat3", name: "Banner Minimalis", desc: "Resolusi HD siap upload", price: 20000, fomo: "🎨 Sisa 2 slot antrean desain", link: "https://drive.google.com/" },
-        { id: 4, catId: "cat4", name: "Jasa Setup Cepat", desc: "Pengerjaan prioritas", price: 35000, fomo: "⏳ Prioritas terbatas hari ini", link: "https://www.mediafire.com/" }
-      ],
-      testimonials: [
-        { id: 1, type: "image", name: "Nabila Sari", url: "https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=600&auto=format&fit=crop", note: "Bukti transfer & hasil rapi" }
-      ],
-      musicList: []
-    };
+  "bannerUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop",
+  "bgVideoUrl": "",
+  "tutorialVideoUrl": "",
+  "bannerTitle": "HULZ STORE",
+  "bannerSub": "Pilih blok kategori di bawah untuk melihat produk. Pembayaran QRIS wajib sesuai 3 digit kode unik.",
+  "qrisUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=CONTOH-QRIS-HULZ-STORE",
+  "fakePopupEnabled": true,
+  "whyPoints": [
+    {
+      "title": "Respon Cepat",
+      "desc": "Alur jelas & link langsung tersedia."
+    },
+    {
+      "title": "File Terkurasi",
+      "desc": "Dicek sebelum masuk katalog."
+    },
+    {
+      "title": "Kode Unik QRIS",
+      "desc": "Verifikasi nominal lebih rapi."
+    },
+    {
+      "title": "Update Berkala",
+      "desc": "Penyesuaian rutin sesuai kebutuhan."
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat1",
+      "icon": "📁",
+      "tag": "OFFICIAL",
+      "name": "File VIP",
+      "sub": "Paket file siap pakai & update cepat"
+    },
+    {
+      "id": "cat2",
+      "icon": "⚙️",
+      "tag": "PRO",
+      "name": "Config",
+      "sub": "Optimasi performa & stabilitas"
+    },
+    {
+      "id": "cat3",
+      "icon": "🎨",
+      "tag": "DESIGN",
+      "name": "Desain",
+      "sub": "Banner, logo & aset visual"
+    },
+    {
+      "id": "cat4",
+      "icon": "⚡",
+      "tag": "FAST",
+      "name": "Jasa",
+      "sub": "Layanan digital & setup langsung"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "catId": "cat1",
+      "name": "File Pack Basic",
+      "desc": "Akses cepat & ringan",
+      "price": 15000,
+      "fomo": "🔥 9 orang cek paket ini barusan",
+      "link": "https://www.mediafire.com/"
+    },
+    {
+      "id": 2,
+      "catId": "cat2",
+      "name": "Config Pro V1",
+      "desc": "Stabil untuk harian",
+      "price": 25000,
+      "fomo": "⚡ Batch hari ini hampir penuh",
+      "link": "https://drive.google.com/"
+    },
+    {
+      "id": 3,
+      "catId": "cat3",
+      "name": "Banner Minimalis",
+      "desc": "Resolusi HD siap upload",
+      "price": 20000,
+      "fomo": "🎨 Sisa 2 slot antrean desain",
+      "link": "https://drive.google.com/"
+    },
+    {
+      "id": 4,
+      "catId": "cat4",
+      "name": "Jasa Setup Cepat",
+      "desc": "Pengerjaan prioritas",
+      "price": 35000,
+      "fomo": "⏳ Prioritas terbatas hari ini",
+      "link": "https://www.mediafire.com/"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "type": "image",
+      "name": "Nabila Sari",
+      "url": "https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=600&auto=format&fit=crop",
+      "note": "Bukti transfer & hasil rapi"
+    }
+  ],
+  "musicList": []
+};
 
     // Selalu reset status admin & token saat halaman dimuat ulang
     sessionStorage.removeItem("hulztoko_gh_pat");
@@ -587,5 +660,6 @@
 
     renderAll();
   </script>
-</body>
-</html>
+
+
+</body></html>
