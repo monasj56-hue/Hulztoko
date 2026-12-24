@@ -1,0 +1,72 @@
+{
+  "title": "HULZ STORE",
+  "sub": "Desain, layanan digital, dan file pilihan — dikurasi dengan rapi untukmu.",
+  "logo": "",
+  "bgImage": "",
+  "bgVideo": "",
+  "tutorial": "",
+  "qris": "",
+  "whatsapp": "",
+  "why": [
+    {
+      "title": "Respon Cepat",
+      "desc": "Alur pemesanan yang jelas."
+    },
+    {
+      "title": "Terkurasi",
+      "desc": "Dicek sebelum masuk katalog."
+    },
+    {
+      "title": "QRIS Rapi",
+      "desc": "Kode unik memudahkan verifikasi."
+    },
+    {
+      "title": "Update Berkala",
+      "desc": "Katalog diperbarui rutin."
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat1",
+      "icon": "📁",
+      "name": "File VIP",
+      "sub": "Paket file siap pakai",
+      "image": ""
+    },
+    {
+      "id": "cat2",
+      "icon": "⚙️",
+      "name": "Config",
+      "sub": "Performa & stabilitas",
+      "image": ""
+    },
+    {
+      "id": "cat3",
+      "icon": "🎨",
+      "name": "Desain",
+      "sub": "Banner, logo & aset visual",
+      "image": ""
+    },
+    {
+      "id": "cat4",
+      "icon": "⚡",
+      "name": "Jasa",
+      "sub": "Layanan digital & setup",
+      "image": ""
+    }
+  ],
+  "products": [
+    {
+      "id": "1798144523470",
+      "catId": "cat1",
+      "name": "Huls",
+      "desc": "",
+      "price": 12000,
+      "label": "",
+      "image": "",
+      "link": "https://www.mediafire.com/file/cjrlb096t3jkr47/@LutxzXiterz.zip/file    *📌 𝙸𝙽𝙵𝙾𝚁𝙼𝙰𝚂𝙸* - 𝙽𝙾 𝙿𝙰𝚂𝚂𝚆𝙾𝚁𝙳 - 𝙽𝙾 𝚂𝙷𝙸𝚉𝚄𝙺𝚄 - 𝙽𝙾 𝙰𝙳𝙱 - 𝙲𝙾𝙲𝙾𝙺 𝚄𝙽𝚃𝚄𝙺 𝙿𝚄𝚂𝙷 𝙱𝚁 - 𝙰𝙻𝙻 𝚂𝙴𝙽𝙹𝙰𝚃𝙰 - 𝙱𝙸𝚂𝙰 𝙳𝙸𝙿𝙰𝙺𝙰𝙸 𝙿𝚄𝚂𝙷 𝙲𝚂  *🔥 𝚂𝙸𝙼𝙿𝙴𝙽 / 𝚂𝙷𝙰𝚁𝙴 𝚂𝙴𝙺𝙰𝚁𝙰𝙽𝙶, 𝟷 𝙹𝙰𝙼 𝙻𝙰𝙶𝙸 𝙼𝙰𝚄 𝙳𝙸𝙷𝙰𝙿𝚄𝚂 𝙰𝙳𝙼𝙸𝙽 👌😂*"
+    }
+  ],
+  "testimonials": [],
+  "music": []
+}
