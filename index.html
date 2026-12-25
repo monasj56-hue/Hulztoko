@@ -85,6 +85,13 @@ nav button span{font-size:1rem}nav button.on{color:var(--gold);background:rgba(2
 #zoomStage>*{display:block;max-width:100vw;max-height:80vh;transform-origin:center;user-select:none;-webkit-user-drag:none}
 .zoomTools{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
 .zoomTools .btn{background:#1b2033;min-width:52px}
+/* sorotan kode unik */
+.amount b .code3{font-style:normal;display:inline-block;color:#17110a;background:linear-gradient(120deg,#ffe9b0,#f0b84d);border-radius:10px;padding:0 8px;margin-left:3px;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.16);box-shadow:0 0 0 8px rgba(240,184,77,.18),0 0 28px #f0b84d}}
+.pointer{color:#ffd46b;font-weight:800;font-size:.78rem;margin:8px 0 18px;animation:bounce .75s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(7px)}}
+.must{margin:10px 0;padding:10px;border-radius:12px;font-size:.74rem;font-weight:700;color:#ffd0d0;background:rgba(255,80,80,.14);border:1px solid rgba(255,110,110,.45)}
+.spark{position:fixed;z-index:90;pointer-events:none;width:7px;height:7px;border-radius:50%}
 /* animasi gulir */
 .reveal{opacity:0;transform:translateY(38px) scale(.96);filter:blur(7px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none;filter:none}
@@ -349,7 +356,8 @@ function showOrder() {
   const o = getOrder(); if (!o) return;
   $("buySheet").innerHTML = `<h3>${esc(o.name)}</h3>
     <p class="note">Pesanan ${esc(o.ref)}. Aman pindah ke e-wallet, nominal ini tidak berubah.</p>
-    <div class="amount"><small>TRANSFER 1 KALI, TEPAT SEJUMLAH</small><b>${rp(o.total)}</b><small>${rp(o.price)} + kode unik ${o.code}</small><br><button class="btn sm" id="copyTotal">Salin Nominal</button></div>
+    <div class="amount"><small>TRANSFER 1 KALI, TEPAT SEJUMLAH</small>${o.proof ? "" : `<div class="pointer">👇 Lihat 3 angka terakhir! 👇</div>`}<b>${rp(o.total).slice(0, -3)}<em class="code3">${rp(o.total).slice(-3)}</em></b><small>Harga ${rp(o.price)} + kode unik <strong>${o.code}</strong></small>
+    <div class="must">⚠️ WAJIB transfer PERSIS ${rp(o.total)}. Kalau beda, file tidak terbuka.</div><br><button class="btn sm" id="copyTotal">Salin Nominal</button></div>
     ${o.proof ? "" : `<div class="qris"><img src="${esc(src(state.qris))}" alt="QRIS"></div>
     <a class="btn full" href="${esc(src(state.qris))}" download="QRIS-HULZ-STORE">⬇ Simpan QRIS ke HP</a>
     <p class="note">Sudah transfer? Jangan transfer lagi. Upload screenshot buktinya di bawah.</p>`}
@@ -388,7 +396,7 @@ function showOrder() {
       try { ok = proofMatches(await readText(img), order.total); }
       catch { return toast("Cek otomatis gagal. Periksa internet, lalu upload lagi."); }
       if (getOrder()?.ref !== order.ref) return;
-      if (ok) { saveOrder(Object.assign({}, order, { paid: true })); showOrder(); toast("Bukti cocok. File siap dibuka."); }
+      if (ok) { saveOrder(Object.assign({}, order, { paid: true })); showOrder(); toast("Bukti cocok. File siap dibuka."); chime([660, 880, 1100, 1320]); burst(innerWidth / 2, innerHeight / 2, 40); }
       else toast("Nominal atau status berhasil tidak terbaca. Upload screenshot yang lebih jelas.");
     } catch { toast("Foto tidak bisa dibaca. Pilih screenshot lain."); }
   };
@@ -422,6 +430,39 @@ $("musicBtn").onclick = () => {
 ["click", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, e => {
   if (!userPaused && !resumeMusic && !zoomOpen && audio.paused && state.music.length && !e.target.closest("#musicBtn")) playTrack(!audio.getAttribute("src"));
 }, true));
+
+/* ---------- Efek suara & percikan ---------- */
+let soundCtx;
+function chime(notes) {
+  try {
+    soundCtx = soundCtx || new (window.AudioContext || window.webkitAudioContext)();
+    soundCtx.resume();
+    notes.forEach((freq, i) => {
+      const t = soundCtx.currentTime + i * .07, o = soundCtx.createOscillator(), g = soundCtx.createGain();
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+      o.connect(g).connect(soundCtx.destination); o.start(t); o.stop(t + .23);
+    });
+  } catch {}
+}
+function burst(x, y, count = 16) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("i"), angle = Math.PI * 2 * i / count, far = 35 + Math.random() * 50;
+    const color = ["#ffe9b0", "#f0b84d", "#9fb4ff", "#fff"][i % 4];
+    el.className = "spark";
+    el.style.cssText = `left:${x - 3}px;top:${y - 3}px;background:${color};box-shadow:0 0 10px ${color}`;
+    document.body.appendChild(el);
+    el.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${Math.cos(angle) * far}px,${Math.sin(angle) * far + 18}px) scale(.2)`, opacity: 0 }],
+      { duration: 550 + Math.random() * 250, easing: "cubic-bezier(.1,.7,.3,1)" }).onfinish = () => el.remove();
+  }
+}
+/* Dipasang di fase capture, sebelum tampilan digambar ulang. */
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-cat],[data-buy],[data-zoom],.product,#copyTotal,#orderBar")) return;
+  burst(e.clientX, e.clientY);
+  chime([880, 1320]);
+}, true);
 
 /* ---------- Zoom foto & video ---------- */
 const points = new Map();
